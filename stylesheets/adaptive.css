@@ -1,0 +1,353 @@
+/* ---------- Десктоп: плакат целиком помещается в окно ---------- */
+@media (width > 1024px) {
+  .stage {
+    width: min(100%, calc(100vh * 1.6));
+    width: min(100%, calc(100svh * 1.6));
+  }
+}
+
+/* ---------- Планшет ---------- */
+@media (600px < width <= 1024px) {
+  .poster {
+    --cols: 6;
+    --rows: 36;
+    --aspect: 2 / 3;
+  }
+
+  /* Скрытые блоки */
+  .item-arrow-c,
+  .item-date-b,
+  .item-date-c,
+  .item-dots-a,
+  .item-dots-c,
+  .item-block-g,
+  .item-orbs,
+  .item-rotated {
+    display: none;
+  }
+
+  /* Ряд 1 */
+  .item-moon-a {
+    --x: 1;
+    --y: 1;
+  }
+  .item-arrow-a {
+    --x: 2;
+    --y: 1;
+  }
+  .item-fade {
+    --x: 3;
+    --y: 1;
+  }
+  .item-bar {
+    --x: 4;
+    --y: 1;
+  }
+  .item-date-a {
+    --x: 5;
+    --y: 1;
+  }
+  .item-arrow-b {
+    --x: 6;
+    --y: 1;
+  }
+
+  /* Ряд 2 */
+  .item-block-a {
+    --x: 1;
+    --y: 5;
+  }
+  .item-bulge {
+    --x: 2;
+    --y: 5;
+  }
+  .item-notch {
+    --x: 3;
+    --y: 5;
+  }
+  .item-syllables {
+    --x: 4;
+    --y: 5;
+    --h: 8;
+  }
+  .item-title {
+    --x: 5;
+    --y: 5;
+    --w: 2;
+  }
+
+  /* Ряд 3 */
+  .item-wedge {
+    --x: 5;
+    --y: 9;
+  }
+  .item-split {
+    --x: 6;
+    --y: 9;
+  }
+
+  /* Ряд 4 */
+  .item-block-e {
+    --x: 2;
+    --y: 13;
+  }
+  .item-frame {
+    --x: 4;
+    --y: 13;
+  }
+  .item-balls {
+    --x: 5;
+    --y: 13;
+    --w: 2;
+    --h: 3;
+  }
+
+  /* Ряд 5 */
+  .item-block-b {
+    --x: 2;
+    --y: 17;
+  }
+  .item-block-c {
+    --x: 3;
+    --y: 17;
+  }
+  .item-dots-b {
+    --x: 4;
+    --y: 17;
+  }
+  .item-stripes {
+    --x: 5;
+    --y: 16;
+    --w: 2;
+    --h: 5;
+  }
+
+  /* Ряд 6 */
+  .item-block-f {
+    --x: 1;
+    --y: 21;
+  }
+  .item-date-d {
+    --x: 2;
+    --y: 21;
+  }
+  .item-arrow-e {
+    --x: 3;
+    --y: 21;
+  }
+  .item-halo {
+    --x: 4;
+    --y: 21;
+  }
+
+  /* Ряд 7 */
+  .item-dots-d {
+    --x: 1;
+    --y: 25;
+  }
+  .item-pair {
+    --x: 2;
+    --y: 25;
+  }
+  .item-date-e {
+    --x: 3;
+    --y: 25;
+  }
+  .item-block-i {
+    --x: 4;
+    --y: 25;
+  }
+  .item-stack {
+    --x: 5;
+    --y: 25;
+    --h: 8;
+  }
+  .item-block-h {
+    --x: 6;
+    --y: 25;
+  }
+
+  /* Ряд 8 */
+  .item-arch {
+    --x: 1;
+    --y: 29;
+  }
+  .item-corner {
+    --x: 2;
+    --y: 29;
+  }
+  .item-slab {
+    --x: 3;
+    --y: 29;
+  }
+  .item-date-f {
+    --x: 4;
+    --y: 29;
+  }
+  .item-strip {
+    --x: 5;
+    --y: 29;
+  }
+  .item-date-g {
+    --x: 6;
+    --y: 29;
+  }
+
+  /* Ряд 9 */
+  .item-moon-b {
+    --x: 1;
+    --y: 33;
+  }
+  .item-arrow-d {
+    --x: 2;
+    --y: 33;
+  }
+  .item-glow {
+    --x: 3;
+    --y: 33;
+  }
+  .item-block-d {
+    --x: 6;
+    --y: 33;
+  }
+
+  /* Крупный текст */
+  .item-side {
+    --x: 1;
+    --y: 7;
+    --h: 13;
+  }
+  .item-ve {
+    padding-top: 0;
+    --x: 2;
+    --y: 9;
+    --w: 2;
+  }
+  .item-che {
+    --x: 3;
+    --y: 13;
+  }
+  .item-rin {
+    --x: 2;
+    --y: 17;
+    --w: 2;
+  }
+  .item-ka {
+    --x: 5;
+    --y: 21;
+    --w: 2;
+  }
+  .item-big-date {
+    padding: 0;
+    justify-content: center;
+    --x: 4;
+    --y: 33;
+    --w: 2;
+  }
+}
+
+/* ---------- Мобильный ---------- */
+@media (max-width: 600px) {
+  .poster {
+    --cols: 4;
+    --rows: 40;
+    --aspect: 2 / 5;
+  }
+
+  /* Скрытые блоки */
+  .item-arrow-b,
+  .item-arrow-c,
+  .item-arrow-d,
+  .item-bulge,
+  .item-notch,
+  .item-split,
+  .item-moon-b,
+  .item-date-b,
+  .item-date-c,
+  .item-date-d,
+  .item-date-e,
+  .item-date-f,
+  .item-date-g,
+  .item-block-e,
+  .item-block-f,
+  .item-block-g,
+  .item-block-h,
+  .item-block-i,
+  .item-dots-b,
+  .item-dots-c,
+  .item-dots-d,
+  .item-orbs,
+  .item-rotated {
+    display: none;
+  }
+
+  /* Ряд 1 */
+  .item-moon-a {
+    --x: 1;
+    --y: 1;
+  }
+  .item-arrow-a {
+    --x: 2;
+    --y: 1;
+  }
+  .item-fade {
+    --x: 3;
+    --y: 1;
+  }
+  .item-bar {
+    --x: 4;
+    --y: 1;
+  }
+
+  /* Ряд 2 */
+  .item-title {
+    --x: 1;
+    --y: 5;
+    --w: 2;
+  }
+  .item-date-a {
+    --x: 3;
+    --y: 5;
+  }
+  .item-glow {
+    --x: 4;
+    --y: 5;
+  }
+
+  /* Ряды 3–4 */
+  .item-syllables {
+    --x: 4;
+    --y: 9;
+    --h: 8;
+  }
+
+  /* Ряды 5–7 */
+  .item-block-b { --x: 2; --y: 17; }
+  .item-block-c { --x: 3; --y: 17; }
+  .item-block-d { --x: 4; --y: 17; }
+  .item-block-a { --x: 1; --y: 21; }
+  .item-dots-a  { --x: 4; --y: 21; }
+  .item-frame   { --x: 1; --y: 25; }
+  .item-arrow-e { --x: 2; --y: 25; }
+
+  /* Ряды 8–10 */
+  .item-halo    { --x: 1; --y: 29; }
+  .item-pair    { --x: 2; --y: 29; }
+  .item-balls   { --x: 3; --y: 29; --w: 2; --h: 4; align-items: center; padding-top: 0; }
+  .item-stripes { --x: 1; --y: 33; --w: 2; --h: 4; }
+  .item-wedge   { --x: 3; --y: 33; }
+  .item-stack   { --x: 4; --y: 33; --h: 8; }
+  .item-arch    { --x: 1; --y: 37; }
+  .item-corner  { --x: 2; --y: 37; }
+  .item-slab    { --x: 3; --y: 37; }
+  .item-strip   { --x: 4; --y: 37; }
+
+  /* Текст */
+  .item-side     { --x: 1; --y: 9; --h: 12; }
+  .item-ve       { --x: 2; --y: 9; --w: 2; padding: 0; }
+  .item-che      { --x: 2; --y: 13; --w: 2; }
+  .item-rin      { --x: 2; --y: 17; --w: 2; }
+  .item-ka       { --x: 2; --y: 21; --w: 2; }
+  .item-big-date { --x: 3; --y: 25; --w: 2; padding: 0; }
+  .cell--glyph { justify-content: center; }
+}

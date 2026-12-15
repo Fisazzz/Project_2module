@@ -1,0 +1,295 @@
+/* ==========================================================================
+   layout.css — сетка плаката и положение каждого блока (десктоп 1440)
+
+   Сетка: 10 колонок × 25 «подстрок». Подстрока — четверть квадрата,
+   поэтому обычный блок занимает 1 колонку и 4 подстроки (квадрат).
+
+   Положение блока задают переменные:
+     --x — колонка, --y — подстрока (начало),
+     --w — ширина в колонках (по умолчанию 1),
+     --h — высота в подстроках (по умолчанию 4).
+   ========================================================================== */
+
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Контейнер нужен, чтобы единицы cqw считались от ширины плаката */
+.stage {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.poster {
+  --cols: 10;
+  --rows: 25;
+  --aspect: 8 / 5;
+  --tile: calc(100cqw / var(--cols));
+
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  width: 100%;
+  aspect-ratio: var(--aspect);
+  overflow: hidden;
+}
+
+.cell {
+  grid-column: var(--x) / span var(--w, 1);
+  grid-row: var(--y) / span var(--h, 4);
+}
+
+/* Текст всегда выше цветных блоков */
+.cell--glyph,
+.cell--side,
+.cell--rotated {
+  z-index: 2;
+}
+
+/* ---------- Ряд 1 ---------- */
+.item-moon-a {
+  --x: 1;
+  --y: 1;
+}
+.item-arrow-a {
+  --x: 2;
+  --y: 1;
+}
+.item-fade {
+  --x: 3;
+  --y: 1;
+}
+.item-bar {
+  --x: 4;
+  --y: 1;
+}
+.item-date-a {
+  --x: 5;
+  --y: 1;
+}
+.item-arrow-b {
+  --x: 6;
+  --y: 1;
+}
+.item-dots-a {
+  --x: 7;
+  --y: 1;
+}
+.item-glow {
+  --x: 8;
+  --y: 1;
+}
+.item-date-b {
+  --x: 9;
+  --y: 1;
+}
+.item-arrow-c {
+  --x: 10;
+  --y: 1;
+}
+
+/* ---------- Ряд 2 ---------- */
+.item-block-a {
+  --x: 1;
+  --y: 5;
+}
+.item-bulge {
+  --x: 2;
+  --y: 5;
+}
+.item-notch {
+  --x: 3;
+  --y: 5;
+}
+.item-syllables {
+  --x: 4;
+  --y: 5;
+  --h: 8;
+}
+.item-split {
+  --x: 5;
+  --y: 5;
+}
+.item-title {
+  --x: 6;
+  --y: 5;
+  --w: 2;
+}
+.item-arrow-d {
+  --x: 8;
+  --y: 5;
+}
+.item-moon-b {
+  --x: 9;
+  --y: 5;
+}
+.item-date-c {
+  --x: 10;
+  --y: 5;
+}
+
+/* ---------- Ряд 3 ---------- */
+.item-wedge {
+  --x: 5;
+  --y: 9;
+}
+.item-block-b {
+  --x: 6;
+  --y: 9;
+}
+.item-block-c {
+  --x: 7;
+  --y: 9;
+}
+.item-block-d {
+  --x: 10;
+  --y: 9;
+}
+
+/* ---------- Ряды 4–5 ---------- */
+.item-block-e {
+  --x: 2;
+  --y: 14;
+}
+.item-frame {
+  --x: 4;
+  --y: 14;
+}
+.item-dots-b {
+  --x: 5;
+  --y: 14;
+}
+.item-stripes {
+  --x: 6;
+  --y: 16;
+  --w: 2;
+  --h: 6;
+}
+.item-balls {
+  --x: 6;
+  --y: 13;
+  --w: 2;
+  --h: 3;
+}
+.item-orbs {
+  --x: 10;
+  --y: 13;
+  --h: 5;
+}
+
+/* ---------- Ряды 6–8 ---------- */
+.item-block-f {
+  --x: 1;
+  --y: 18;
+}
+.item-date-d {
+  --x: 2;
+  --y: 18;
+}
+.item-arrow-e {
+  --x: 3;
+  --y: 18;
+}
+.item-halo {
+  --x: 4;
+  --y: 18;
+}
+.item-strip {
+  --x: 5;
+  --y: 22;
+}
+.item-stack {
+  --x: 5;
+  --y: 18;
+  --h: 8;
+}
+.item-dots-c {
+  --x: 8;
+  --y: 18;
+}
+.item-block-g {
+  --x: 9;
+  --y: 18;
+  --h: 2;
+}
+.item-block-h {
+  --x: 10;
+  --y: 18;
+}
+
+/* ---------- Ряды 9–10 ---------- */
+.item-dots-d {
+  --x: 1;
+  --y: 22;
+}
+.item-pair {
+  --x: 2;
+  --y: 22;
+}
+.item-date-e {
+  --x: 3;
+  --y: 22;
+}
+.item-block-i {
+  --x: 4;
+  --y: 22;
+}
+.item-arch {
+  --x: 6;
+  --y: 22;
+}
+.item-corner {
+  --x: 7;
+  --y: 22;
+}
+.item-date-f {
+  --x: 8;
+  --y: 22;
+}
+.item-slab {
+  --x: 9;
+  --y: 22;
+}
+.item-date-g {
+  --x: 10;
+  --y: 22;
+}
+
+/* ---------- Крупный текст ---------- */
+.item-side {
+  --x: 1;
+  --y: 7;
+  --h: 13;
+}
+.item-ve {
+  --x: 2;
+  --y: 9;
+  --w: 2;
+}
+.item-che {
+  --x: 3;
+  --y: 14;
+}
+.item-rin {
+  --x: 6;
+  --y: 9;
+  --w: 2;
+}
+.item-ka {
+  --x: 8;
+  --y: 14;
+  --w: 2;
+}
+.item-big-date {
+  --x: 8;
+  --y: 9;
+  --w: 2;
+}
+.item-rotated {
+  --x: 8;
+  --y: 11;
+  --h: 7;
+}
