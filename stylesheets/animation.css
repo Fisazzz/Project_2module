@@ -352,3 +352,63 @@
     transition: none !important;
   }
 }
+
+/* Две одинаковые части строки образуют бесшовный цикл */
+.track {
+  animation: ticker-scroll 16s linear infinite;
+}
+
+.ticker:last-child .track {
+  animation-direction: reverse;
+}
+
+@keyframes ticker-scroll {
+  to { transform: translateX(-50%); }
+}
+
+.record::before {
+  animation: spin 4s linear infinite;
+}
+
+.burst::before {
+  animation: spin 3s steps(24) infinite reverse;
+}
+
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+
+.levels i {
+  animation: beat-height 0.8s steps(5) infinite alternate;
+}
+
+.levels i:nth-child(even) { animation-delay: -0.6s; }
+.levels i:nth-child(3n) { animation-delay: -1s; }
+.levels i:last-child { animation-delay: -0.3s; }
+
+@keyframes beat-height {
+  from { transform: scaleY(0.2); }
+  to { transform: scaleY(1); }
+}
+
+.checks {
+  animation: shift-checks 1.6s steps(8) infinite;
+}
+
+@keyframes shift-checks {
+  to { background-position: calc(100% / 3) 0; }
+}
+
+.waves {
+  animation: expand-waves 2s ease-in-out infinite alternate;
+  transform-origin: bottom;
+}
+
+.waves:last-child {
+  transform-origin: center;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes expand-waves {
+  to { scale: 1.35 1; }
+}
