@@ -1,17 +1,5 @@
-/* ---------- Десктоп: плакат целиком помещается в окно ---------- */
-@media (width > 1024px), (orientation: landscape) {
-  .stage {
-    width: min(100%, calc(100vh * 1.6));
-    width: min(100%, calc(100svh * 1.6));
-  }
-}
-
 /* ---------- Планшет ---------- */
-@media (600px < width <= 1024px) and (orientation: portrait) {
-  .stage {
-    width: min(100%, 66.6667svh);
-  }
-
+@media (600px < width <= 1024px) {
   .poster {
     --cols: 6;
     --rows: 36;
@@ -251,11 +239,7 @@
 }
 
 /* ---------- Мобильный ---------- */
-@media (max-width: 600px) and (orientation: portrait) {
-  .stage {
-    width: min(100%, 40svh);
-  }
-
+@media (max-width: 600px) {
   .poster {
     --cols: 4;
     --rows: 40;
@@ -360,18 +344,178 @@
   .cell--glyph { justify-content: center; }
 }
 
-/* В портретной ориентации плитки занимают два ряда */
-@media (orientation: portrait) {
+/* ---------- Геометрия ритма: шесть колонок ---------- */
+@media (600px < width <= 1024px) {
+  .mosaic {
+    grid-template-rows: repeat(9, 1fr);
+  }
+
   .rhythm {
-    grid-template-rows: 1fr 4fr 1fr;
+    grid-template-areas:
+      "checks stamp name name name star"
+      "vertical vinyl vinyl spray across satellite"
+      "vertical vinyl vinyl lo lo up"
+      "vertical globe globe globe vi vi"
+      "bands globe globe globe half sun"
+      "bands globe globe globe haze corner"
+      "ri ri tm tm dance dance"
+      "rings rings moon meters dance dance"
+      "rings rings flow flow sequence sequence";
   }
 
-  .beats {
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, 1fr);
+  .rhythm .repeat, .rhythm .echo {
+    display: none;
   }
 
-  .ticker {
-    font-size: 15vw;
+
+  .finale {
+    grid-template-areas:
+      "half spray stamp waves waves waves"
+      "rings rings satellite party party corner"
+      "rings rings across haze checks up"
+      "first second second third fourth fourth"
+      "first second second third fourth fourth"
+      "vertical sequence sequence repeat sun star"
+      "vertical vinyl vinyl flow flow echo"
+      "vertical vinyl vinyl moon return return"
+      "bands last quarter quarter . .";
   }
+
+  .number {
+    font-size: calc(var(--tile) * 1.65);
+  }
+}
+
+/* ---------- Узкий плакат: четыре колонки ---------- */
+@media (max-width: 600px) {
+  .mosaic {
+    grid-template-rows: repeat(10, 1fr);
+  }
+
+  .rhythm {
+    grid-template-areas:
+      "name name name star"
+      "vertical globe globe globe"
+      "vertical globe globe globe"
+      "vertical globe globe globe"
+      "lo lo vi vi"
+      "vinyl vinyl ri ri"
+      "vinyl vinyl tm tm"
+      "sequence sequence meters meters"
+      "rings checks dance dance"
+      "moon stamp dance dance";
+  }
+
+  .rhythm .across, .rhythm .spray, .rhythm .sun, .rhythm .up,
+  .rhythm .bands, .rhythm .half, .rhythm .haze, .rhythm .corner,
+  .rhythm .echo, .rhythm .flow, .rhythm .satellite, .rhythm .repeat {
+    display: none;
+  }
+
+  .finale {
+    grid-template-areas:
+      "stamp waves waves waves"
+      "rings rings satellite up"
+      "rings rings party party"
+      "first second third fourth"
+      "across haze checks star"
+      "vertical vinyl vinyl echo"
+      "vertical vinyl vinyl moon"
+      "vertical flow flow repeat"
+      "quarter quarter return return"
+      "sun half sequence corner";
+  }
+
+  .finale .bands, .finale .last {
+    display: none;
+  }
+}
+
+/* На узком экране точка делит ячейку с первой двойкой */
+@media (max-width: 1024px) {
+  .period {
+    grid-area: second;
+    z-index: 1;
+  }
+
+  .period::after {
+    width: calc(var(--tile) * 0.13);
+    left: auto;
+    right: 3%;
+  }
+}
+
+@media (max-width: 600px) {
+  .number {
+    font-size: calc(var(--tile) * 1.1);
+  }
+}
+
+@media (max-width: 1024px) {
+  .party {
+    font-size: calc(var(--tile) * 0.295);
+    letter-spacing: 0.055em;
+  }
+
+}
+/* Без прокрутки в каждом модуле остаётся одна целая надпись */
+@media (prefers-reduced-motion: reduce) {
+  .ticker span + span, .ticker small {
+    display: none;
+  }
+
+  .ticker span {
+    padding: 0;
+    font-size: calc(var(--tile) * 0.25);
+  }
+}
+
+/* Станция на планшете и телефоне */
+@media (max-width: 1024px) {
+  .station {
+    --tile: calc(100vw / 6);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      "logo logo logo logo logo star"
+      "contact contact contact sponsor sponsor sponsor"
+      "power power power flow flow date"
+      "legal legal legal legal legal legal";
+    grid-template-rows: var(--tile) auto auto auto;
+  }
+
+  .station .flow {
+    align-self: stretch;
+  }
+
+  .coda-date {
+    font-size: calc(var(--tile) * 0.3);
+  }
+
+  .contact a {
+    font-size: clamp(16px, 2.85vw, 22px);
+  }
+}
+
+@media (max-width: 600px) {
+  .station {
+    --tile: 25vw;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "logo logo logo logo"
+      "contact contact contact contact"
+      "date date flow star"
+      "sponsor sponsor sponsor sponsor"
+      "power power power power"
+      "legal legal legal legal";
+    grid-template-rows: var(--tile) auto var(--tile) auto auto auto;
+  }
+
+  .contact, .sponsor, .power { padding: 14px 18px; gap: 0.4em; }
+  .station h2 { font-size: min(5vw, 21px); }
+  .station .arrow { margin-block: 0.3em; }
+  .sponsor p, .power p { text-wrap: balance; }
+  .coda-name { font-size: 15vw; }
+  .coda-date { font-size: 13vw; }
+  .contact a { font-size: min(5.8vw, 24px); }
+  .copyright { font-size: min(4.5vw, 18px); }
 }

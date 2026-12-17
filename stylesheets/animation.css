@@ -7,11 +7,9 @@
 @keyframes tile-in {
   from {
     opacity: 0;
-    transform: scale(0.6);
   }
   to {
     opacity: 1;
-    transform: scale(1);
   }
 }
 
@@ -118,7 +116,11 @@
   animation-delay: calc((var(--x) + var(--y) / 4) * 45ms);
 }
 
-/* Крупный текст появляется по буквам, сами ячейки не анимируются */
+/* Полукруги неподвижны, крупный текст появляется по буквам */
+.cell--bulge,
+.cell--arch,
+.cell--notch,
+.cell--corner,
 .cell--glyph,
 .cell--side,
 .cell--rotated {
@@ -128,7 +130,6 @@
 /* ---------- 2. Дыхание / пульсация кругов и точек ---------- */
 
 .cell--moon::before,
-.cell--glow::before,
 .cell--halo::before,
 .cell--wedge::after,
 .ball,
@@ -192,15 +193,9 @@
   animation-direction: alternate-reverse;
 }
 
-.cell--bulge::before,
-.cell--arch::before,
 .cell--split::before,
 .cell--corner::before {
   animation: grow 5s ease-in-out infinite alternate;
-}
-
-.cell--arch::before {
-  animation-duration: 6s;
 }
 
 .cell--bar::before,
@@ -306,109 +301,424 @@
   --i: 3;
 }
 
-/* ---------- 7. Ховер-эффекты (только для мыши) ---------- */
-
-@media (hover: hover) and (pointer: fine) {
-  .cell {
-    transition:
-      scale 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-      filter 0.4s ease;
-  }
-
-  .cell:hover {
-    z-index: 1;
-    scale: 1.06;
-    filter: brightness(1.08);
-  }
-
-  /* Текстовые ячейки не перекрывают блоки под собой */
-  .cell--glyph,
-  .cell--side,
-  .cell--rotated {
-    pointer-events: none;
-    transition: none;
-  }
-
-  .char {
-    pointer-events: auto;
-    transition:
-      translate 0.3s ease,
-      scale 0.3s ease;
-  }
-
-  .char:hover {
-    translate: 0 -0.06em;
-    scale: 1.12;
-  }
-}
-
-/* ---------- Уважаем настройку «уменьшить движение» ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* Две одинаковые части строки образуют бесшовный цикл */
-.track {
-  animation: ticker-scroll 16s linear infinite;
-}
-
-.ticker:last-child .track {
-  animation-direction: reverse;
-}
-
-@keyframes ticker-scroll {
-  to { transform: translateX(-50%); }
-}
-
-.record::before {
-  animation: spin 4s linear infinite;
-}
-
-.burst::before {
-  animation: spin 3s steps(24) infinite reverse;
-}
-
+/* ---------- Геометрия ритма ---------- */
 @keyframes spin {
   to { transform: rotate(1turn); }
 }
 
-.levels i {
-  animation: beat-height 0.8s steps(5) infinite alternate;
+.vinyl::before {
+  animation: spin 5.6s linear infinite;
 }
 
-.levels i:nth-child(even) { animation-delay: -0.6s; }
-.levels i:nth-child(3n) { animation-delay: -1s; }
-.levels i:last-child { animation-delay: -0.3s; }
-
-@keyframes beat-height {
-  from { transform: scaleY(0.2); }
-  to { transform: scaleY(1); }
+.finale .vinyl::before {
+  animation-duration: 3.8s;
 }
 
-.checks {
-  animation: shift-checks 1.6s steps(8) infinite;
+.star::before {
+  animation: spin 4.6s linear infinite reverse;
 }
 
-@keyframes shift-checks {
-  to { background-position: calc(100% / 3) 0; }
+@keyframes shimmer {
+  35% { background-color: var(--mint); }
+  65% { background-color: var(--orange); }
 }
 
-.waves {
-  animation: expand-waves 2s ease-in-out infinite alternate;
-  transform-origin: bottom;
+.mirror > div:nth-child(5n + 1), .mirror > div:nth-child(7n) {
+  animation: shimmer 3.2s ease-in-out infinite alternate;
 }
 
-.waves:last-child {
-  transform-origin: center;
+.mirror > div:nth-child(3n) { animation-delay: -2s; }
+.mirror > div:nth-child(4n) { animation-delay: -3.5s; }
+.mirror > div:nth-child(9n) { animation-direction: alternate-reverse; }
+
+.meters > div {
+  animation: equalize 0.48s ease-in-out infinite alternate;
+}
+
+.meters > div:nth-child(even) { animation-duration: 0.34s; }
+.meters > div:nth-child(3n) { animation-delay: -0.5s; }
+.meters > div:nth-child(4n + 1) { animation-delay: -0.8s; }
+
+@keyframes chase {
+  25% { background-color: var(--red); }
+  50%, 100% { background-color: var(--royal); }
+}
+
+.rings::before {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.period::after {
+  animation: grow 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes nod {
+  0%, 60%, 100% { transform: translateY(0); }
+  80% { transform: translateY(-0.035em); }
+}
+
+.lo span, .tm span, .number span {
+  animation: nod 3.6s ease-in-out infinite;
+}
+
+.second span, .tm span { animation-delay: -3.25s; }
+.third span { animation-delay: -2.9s; }
+.fourth span { animation-delay: -2.55s; }
+
+/* Бегущие строки: сдвиг на длину одной копии */
+@keyframes run-horizontal {
+  to { transform: translateX(-100%); }
+}
+
+@keyframes run-vertical {
+  to { transform: translateY(-100%); }
+}
+
+.party span { animation: run-horizontal 7.2s linear infinite reverse; }
+.vertical span { animation: run-vertical 6s linear infinite; }
+
+/* Каждый шаг сдвигает рисунок на одну зеркальную плитку */
+@keyframes mirror-frames {
+  from { background-position: 0 0; }
+  to { background-position: 100% 0; }
+}
+
+.globe .mirror > div {
+  animation: mirror-frames 3.6s steps(12, jump-none) infinite;
+  animation-delay: calc((var(--column, 0) * -0.4s + var(--offset, 0s)) * 0.75);
+}
+
+.globe .mirror > div:nth-child(12n + 2)  { --column: 1; }
+.globe .mirror > div:nth-child(12n + 3)  { --column: 2; }
+.globe .mirror > div:nth-child(12n + 4)  { --column: 3; }
+.globe .mirror > div:nth-child(12n + 5)  { --column: 4; }
+.globe .mirror > div:nth-child(12n + 6)  { --column: 5; }
+.globe .mirror > div:nth-child(12n + 7)  { --column: 6; }
+.globe .mirror > div:nth-child(12n + 8)  { --column: 7; }
+.globe .mirror > div:nth-child(12n + 9)  { --column: 8; }
+.globe .mirror > div:nth-child(12n + 10) { --column: 9; }
+.globe .mirror > div:nth-child(12n + 11) { --column: 10; }
+.globe .mirror > div:nth-child(12n)      { --column: 11; }
+
+.globe .mirror > div:nth-child(n + 13)  { --offset: -0.4s; }
+.globe .mirror > div:nth-child(n + 25)  { --offset: -1.2s; }
+.globe .mirror > div:nth-child(n + 37)  { --offset: -0.8s; }
+.globe .mirror > div:nth-child(n + 49)  { --offset: -1.6s; }
+.globe .mirror > div:nth-child(n + 61)  { --offset: -2s; }
+.globe .mirror > div:nth-child(n + 73)  { --offset: -1.2s; }
+.globe .mirror > div:nth-child(n + 85)  { --offset: -0.8s; }
+.globe .mirror > div:nth-child(n + 97)  { --offset: -1.2s; }
+.globe .mirror > div:nth-child(n + 109) { --offset: -0.4s; }
+.globe .mirror > div:nth-child(n + 121) { --offset: 0s; }
+.globe .mirror > div:nth-child(n + 133) { --offset: -0.8s; }
+
+/* Смена поз без промежуточного изгиба силуэта */
+@keyframes dance-pose {
+  25%, 75% {
+    clip-path: polygon(8% 49%, 8% 39%, 41% 30%, 59% 30%, 92% 39%, 92% 49%,
+      61% 42%, 57% 60%, 68% 93%, 56% 93%, 50% 70%, 44% 93%, 32% 93%, 43% 60%, 39% 42%);
+  }
+  50% {
+    clip-path: polygon(5% 48%, 7% 37%, 36% 30%, 52% 30%, 77% 4%, 86% 9%,
+      56% 44%, 59% 55%, 94% 60%, 92% 72%, 51% 67%, 39% 95%, 26% 95%, 42% 55%, 35% 42%);
+  }
+}
+
+@keyframes dance-head {
+  25%, 75% { transform: translateY(20%); }
+  50% { transform: translateX(-32%); }
+}
+
+.dance::before { animation: dance-head 1.12s steps(1) infinite; }
+.dance::after { animation: dance-pose 1.12s steps(1) infinite; }
+
+@keyframes silhouettes {
+  0%  { clip-path: inset(0); }
+  20% { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  40% { clip-path: circle(50%); }
+  60% { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  80% { clip-path: polygon(0 0, 100% 0, 0 100%, 100% 100%); }
+}
+
+.morph::before {
+  animation: silhouettes 2.5s steps(1) infinite;
+}
+
+/* Ритм двух последних экранов */
+.sequence span {
+  animation: run-horizontal 4.7s linear infinite reverse;
+}
+
+.finale .vertical span {
+  animation: run-vertical 5.8s linear infinite reverse;
+}
+
+.finale .star::before {
+  animation-duration: 2.45s;
+  animation-direction: normal;
+}
+
+.finale .arrow {
+  animation-duration: 0.72s;
+}
+
+.rhythm .arrow {
+  animation-duration: 1.1s;
+}
+
+.finale .up .arrow {
+  animation-delay: -0.6s;
+}
+
+.finale .return .arrow {
   animation-direction: alternate-reverse;
 }
 
-@keyframes expand-waves {
-  to { scale: 1.35 1; }
+/* Сдвиг на одну из шестнадцати пар полос без изменения угла */
+@keyframes travel {
+  from { transform: translateX(0) skewX(-26deg); }
+  to { transform: translateX(6.25%) skewX(-26deg); }
+}
+
+.flow::before {
+  animation: travel 0.56s linear infinite;
+}
+
+.finale .flow::before {
+  animation-duration: 1.35s;
+}
+
+@keyframes light-orbit {
+  0%, 100% { background-position: 8% 30%; }
+  30% { background-position: 65% 5%; }
+  58% { background-position: 96% 72%; }
+  80% { background-position: 39% 98%; }
+}
+
+.cell--glow::before {
+  animation: light-orbit 8s ease-in-out infinite;
+}
+
+.sun::before {
+  animation-duration: 3.5s;
+  animation-delay: -1s;
+}
+
+.finale .sun::before {
+  animation-duration: 2.7s;
+  animation-direction: reverse;
+}
+
+.haze::before {
+  animation: light-orbit 4.3s ease-in-out -2.1s infinite reverse;
+}
+
+.bands::before {
+  animation-duration: 2.1s;
+}
+
+.finale .bands::before {
+  animation-duration: 1.6s;
+  animation-delay: -0.8s;
+}
+
+/* Точки идут волной сверху вниз и обратно */
+@keyframes dot-tide {
+  from { transform: translateY(3%) scaleY(1); }
+  to { transform: translateY(25%) scaleY(1.48); }
+}
+
+.mosaic .cell--dots::before {
+  animation: dot-tide 1.5s ease-in-out infinite alternate;
+}
+
+.mosaic .echo::before {
+  animation-duration: 1.1s;
+  animation-delay: -0.8s;
+}
+
+.rhythm .checks {
+  animation: check-slide 3.5s linear infinite reverse;
+}
+
+@keyframes warm-shift {
+  from { background-position: center, 5% 10%; }
+  to { background-position: center, 78% 92%; }
+}
+
+.vi {
+  animation: warm-shift 2.4s ease-in-out infinite alternate;
+}
+
+.ri {
+  animation: gradient-shift 2.8s ease-in-out -1.2s infinite alternate;
+}
+
+@keyframes type-beat {
+  0%, 100% { scale: 1.02 1; }
+  48% { scale: 1.12 1.12; }
+}
+
+.name span {
+  animation: type-beat 3.6s ease-in-out infinite;
+}
+
+@keyframes check-slide {
+  to { background-position-y: calc(var(--tile) / 2); }
+}
+
+/* Сигнал сдвигается на два полных периода, оба ряда идут синхронно */
+@keyframes signal {
+  to { transform: translateX(-50%); }
+}
+
+.waves::before, .waves::after {
+  animation: signal 2.8s linear infinite;
+}
+
+/* Скользящий блик на шести колонках зеркал */
+@keyframes reflection {
+  0%, 56%, 100% { background-color: var(--facet); }
+  74% { background-color: var(--gold); }
+  85% { background-color: var(--mint); }
+}
+
+.finale .mirror > div {
+  animation: reflection 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--phase, 0s) + var(--row, 0s) + var(--shift, 0s));
+}
+
+.finale .mirror > div:nth-child(6n + 2) { --phase: -2s; }
+.finale .mirror > div:nth-child(6n + 3) { --phase: -1.6s; }
+.finale .mirror > div:nth-child(6n + 4) { --phase: -1.2s; }
+.finale .mirror > div:nth-child(6n + 5) { --phase: -0.8s; }
+.finale .mirror > div:nth-child(6n) { --phase: -0.4s; }
+.finale .mirror > div:nth-child(n + 13) { --row: -0.16s; }
+.finale .mirror > div:nth-child(n + 25) { --row: -0.32s; }
+.finale .moon .mirror { --shift: -1s; }
+
+/* Шесть последовательных волн */
+@keyframes ripple {
+  from { scale: 0.05; opacity: 0; }
+  12%, 78% { opacity: 1; }
+  to { scale: 1; opacity: 0; }
+}
+
+.finale .rings > div {
+  animation: ripple 3.6s linear infinite;
+}
+
+.rings > div:nth-child(2) { animation-delay: -0.6s; }
+.rings > div:nth-child(3) { animation-delay: -1.2s; }
+.rings > div:nth-child(4) { animation-delay: -1.8s; }
+.rings > div:nth-child(5) { animation-delay: -2.4s; }
+.rings > div:nth-child(6) { animation-delay: -3s; }
+
+/* Волна проходит по рядам точек и индикаторам */
+@property --size {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 43%;
+}
+
+@keyframes dot-row {
+  0%, 80%, 100% { --size: 21%; }
+  35% { --size: 60%; }
+}
+
+.finale .cell--dots > div {
+  animation: dot-row 1.8s ease-in-out infinite;
+}
+
+.finale .sequence > div, .indicators > div {
+  animation: chase 1.8s ease-in-out infinite;
+}
+
+:is(.finale .cell--dots, .finale .sequence, .indicators) > div:nth-child(2) { animation-delay: -1.5s; }
+:is(.finale .cell--dots, .finale .sequence, .indicators) > div:nth-child(3) { animation-delay: -1.2s; }
+:is(.finale .cell--dots, .finale .sequence, .indicators) > div:nth-child(4) { animation-delay: -0.9s; }
+:is(.finale .cell--dots, .finale .sequence, .indicators) > div:nth-child(5) { animation-delay: -0.6s; }
+
+.finale .echo > div { animation-direction: reverse; }
+
+/* Покадровые состояния цветной сетки и углового модуля */
+@keyframes checker-color {
+  0% { background-color: var(--mint); }
+  25% { background-color: var(--blue); }
+  50% { background-color: var(--gold); }
+  75% { background-color: var(--orange); }
+}
+
+.finale .checks {
+  animation: checker-color 4s steps(1) infinite, check-slide 4s steps(2) infinite;
+}
+
+@keyframes shape-frames {
+  0%, 100% { clip-path: inset(0); }
+  25% { clip-path: circle(50%); }
+  50% { clip-path: circle(50% at 50% 100%); }
+  75% { clip-path: circle(100% at 100% 100%); }
+}
+
+.finale .corner {
+  border-radius: 0;
+  animation: shape-frames 3.2s steps(1) -0.8s infinite;
+}
+
+/* Нижняя полоса и контактные ссылки */
+@keyframes current {
+  to { transform: translateX(-180%); }
+}
+
+.copyright::after {
+  animation: current 1.7s ease-in-out infinite alternate;
+}
+
+.contact a:hover, .contact a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .char {
+    transition: translate 0.3s ease;
+  }
+
+  .char:hover {
+    translate: 0 -0.045em;
+  }
+
+  .mirror, .vinyl::before, .star::before, .number span {
+    transition: scale 0.4s ease;
+  }
+
+  .globe:hover .mirror, .vinyl:hover::before {
+    scale: 0.9;
+  }
+
+  .satellite:hover .mirror, .star:hover::before, .number:hover span {
+    scale: 1.06;
+  }
+
+  .moon:hover .mirror {
+    scale: 1.36;
+  }
+
+  .ticker:hover span, .globe:hover .mirror > div,
+  .dance:hover::before, .dance:hover::after,
+  .morph:hover::before {
+    animation-play-state: paused;
+  }
+}
+
+/* При отключённом движении сохраняем цветную мозаику шара */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .globe .mirror > div {
+    background-image: none;
+  }
 }
