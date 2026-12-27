@@ -6,7 +6,8 @@
 
 /* ---------- Переменные ---------- */
 :root {
-  --mint: #a0e2c6;
+  --mint: #9fe1c2;
+  --contact-mint: #a0e2c6;
   --blue: #178cfa;
   --royal: #1e5ad8;
   --navy: #0b4294;
@@ -14,8 +15,8 @@
   --orange: #ff6a10;
   --gold: #e6a500;
   --ink: #1d1a1a;
-  --gray: #80807a;
-  --purple: #2e0f8f;
+  --gray: #81827b;
+  --purple: #300058;
 
   --font-main: "Inter", "Helvetica Neue", Arial, sans-serif;
 }
@@ -24,9 +25,16 @@
 body {
   font-family: var(--font-main);
   font-synthesis: none;
+  font-weight: 200;
+  font-style: normal;
   font-kerning: normal;
   color: #000;
   background-color: var(--mint);
+}
+
+/* Одинаковая толщина штриха относительно кегля */
+.poster *, .station * {
+  -webkit-text-stroke-width: 0.009em;
 }
 
 .visually-hidden {
@@ -77,8 +85,6 @@ body {
 /* Даты и жёлтая строка используют то же начертание, что и подпись */
 .cell--date, .coda-date, .coda-name, .sequence.ticker {
   font-family: var(--font-main);
-  font-style: normal;
-  font-weight: 100;
   font-stretch: normal;
   font-variant-numeric: tabular-nums;
 }
@@ -177,7 +183,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, var(--gold) 2%, var(--orange) 27%, var(--red) 67%)
+  background: radial-gradient(circle, var(--orange) 18%, var(--red) 43%)
     center / 170% 170%;
 }
 
@@ -229,19 +235,23 @@ body {
   background-color: var(--ink);
 }
 
-/* ---------- Блок со слогами ---------- */
-.cell--syllables {
-  display: grid;
-  grid-template-rows: repeat(4, 1fr);
-  align-items: center;
-  font-size: calc(var(--tile) * 0.4);
-  font-weight: 100;
-  line-height: 1;
-  text-transform: uppercase;
-  background-color: var(--blue);
+/* Восьмилучевая звёздочка в верхней половине блока */
+.item-asterisk::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 50%;
+  margin: auto;
+  width: 78%;
+  aspect-ratio: 1;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 7% no-repeat,
+    linear-gradient(currentColor 0 0) center / 7% 100% no-repeat,
+    linear-gradient(45deg, transparent 47.5%, currentColor 47.5% 52.5%, transparent 52.5%),
+    linear-gradient(-45deg, transparent 47.5%, currentColor 47.5% 52.5%, transparent 52.5%);
+  border-radius: 50%;
 }
 
-.cell--syllables::before {
+.item-asterisk::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -257,26 +267,6 @@ body {
   background-size: 100% 200%;
 }
 
-.syllable {
-  position: relative;
-  justify-self: start;
-  margin-inline: calc(var(--tile) * 0.065);
-  letter-spacing: 0.045em;
-  scale: 1.14 1;
-  transform-origin: left;
-}
-
-.syllable:nth-child(even) {
-  justify-self: end;
-  transform-origin: right;
-}
-
-.syllable:nth-child(3) {
-  font-size: 0.91em;
-  letter-spacing: 0.015em;
-  scale: 1.07 1;
-}
-
 /* ---------- Заголовок на двух цветах ---------- */
 .cell--title .word {
   scale: 1.1 1;
@@ -286,10 +276,9 @@ body {
 .cell--title {
   display: grid;
   place-items: center;
-  font-size: calc(var(--tile) * 0.235);
-  font-weight: 200;
+  font-size: calc(var(--tile) * 0.28);
   letter-spacing: 0.045em;
-  text-transform: uppercase;
+
   line-height: 1;
   background-image: linear-gradient(90deg, var(--orange) 50%, transparent 50%);
 }
@@ -311,7 +300,7 @@ body {
   width: 43%;
   height: 43%;
   border-radius: 50%;
-  background-image: linear-gradient(180deg, #8c8c87, var(--ink));
+  background-image: linear-gradient(180deg, var(--gray), var(--ink));
 }
 
 /* ---------- Параллелограмм ---------- */
@@ -405,7 +394,7 @@ body {
   width: calc(var(--tile) * 0.4);
   height: calc(var(--tile) * 0.4);
   border-radius: 50%;
-  background-image: radial-gradient(circle, #ff8a1f 0, var(--red) 75%);
+  background-image: radial-gradient(circle, var(--orange) 0, var(--red) 75%);
 }
 
 .orb:nth-child(1) {
@@ -427,7 +416,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, var(--navy), var(--blue) 18%, var(--mint) 49%)
+  background: radial-gradient(circle, var(--navy), #72babb 24%, var(--mint) 36%)
     center / 150% 150%;
 }
 
@@ -477,7 +466,6 @@ body {
   background-color: var(--ink);
 }
 
-
 /* ---------- Тёмно-синий блок с серым уголком ---------- */
 .cell--corner {
   background-color: var(--navy);
@@ -514,7 +502,6 @@ body {
   display: flex;
   align-items: center;
   font-size: calc(var(--tile) * 0.86);
-  font-weight: 100;
   line-height: 1;
   letter-spacing: 0.025em;
 }
@@ -557,10 +544,9 @@ body {
   display: flex;
   flex-direction: column;
   padding: calc(var(--tile) * 0.03) calc(var(--tile) * 0.084) 0 0;
-  font-size: calc(var(--tile) * 0.225);
+  font-size: calc(var(--tile) * 0.29);
   letter-spacing: 0.045em;
-  font-weight: 200;
-  text-transform: uppercase;
+
   line-height: 1;
 }
 
@@ -573,10 +559,9 @@ body {
 /* Слово «Вечеринка», повёрнутое снизу вверх */
 .cell--rotated {
   display: grid;
-  font-size: calc(var(--tile) * 0.225);
+  font-size: calc(var(--tile) * 0.29);
   letter-spacing: 0.045em;
-  font-weight: 200;
-  text-transform: uppercase;
+
   line-height: 1;
 }
 
@@ -598,7 +583,6 @@ body {
      --w — ширина в колонках (по умолчанию 1),
      --h — высота в подстроках (по умолчанию 4).
    ========================================================================== */
-
 
 /* Контейнер нужен, чтобы единицы cqw считались от ширины плаката */
 .stage {
@@ -687,7 +671,7 @@ body {
   --x: 3;
   --y: 5;
 }
-.item-syllables {
+.item-asterisk {
   --x: 4;
   --y: 5;
   --h: 8;
@@ -844,8 +828,8 @@ body {
 /* ---------- Крупный текст ---------- */
 .item-side {
   --x: 1;
-  --y: 7;
-  --h: 13;
+  --y: 6;
+  --h: 15;
 }
 .item-ve {
   --x: 2;
@@ -883,7 +867,7 @@ body {
   grid-template-rows: repeat(6, 1fr);
 }
 
-.mosaic > div {
+.mosaic > i {
   position: relative;
   min-width: 0;
   min-height: 0;
@@ -953,32 +937,30 @@ body {
 .name, .party, .vertical, .lo, .vi, .ri, .tm, .number {
   display: grid;
   place-items: center;
-  font-weight: 100;
   line-height: 1;
   white-space: nowrap;
   font-size: calc(var(--tile) * 0.9);
 }
 
 .name {
-  font-size: calc(var(--tile) * 0.48);
+  padding-left: 37%;
+  font-size: calc(var(--tile) * 0.265);
   letter-spacing: 0.04em;
   background: linear-gradient(90deg, var(--orange) 37%, transparent 37%);
 }
 
-.name span, .coda-name span {
+.coda-name span {
   display: block;
-  scale: 1.09 1;
+  scale: 1.04 1;
 }
 
 .party, .vertical {
   font-size: calc(var(--tile) * 0.32);
-  font-weight: 200;
   letter-spacing: 0.085em;
 }
 
 .party {
   font-size: calc(var(--tile) * 0.42);
-  font-weight: 100;
   word-spacing: 0.18em;
 }
 
@@ -1003,8 +985,18 @@ body {
 }
 
 .number {
-  font-size: calc(var(--tile) * 2.15);
+  font-size: calc(var(--tile) * 2.36);
+  font-weight: 100;
   line-height: 0.9;
+}
+
+.number span {
+  position: relative;
+  right: calc(var(--tile) * 0.1);
+}
+
+.first span {
+  right: calc(var(--tile) * 0.4);
 }
 
 .first {
@@ -1016,10 +1008,6 @@ body {
   border-radius: 0 50% 0 0;
 }
 
-.third {
-  background: linear-gradient(0deg, var(--royal) 35%, transparent 35%);
-}
-
 .fourth {
   background: var(--gold);
 }
@@ -1027,10 +1015,10 @@ body {
 .period::after {
   content: "";
   position: absolute;
-  width: 58%;
+  width: 13%;
   aspect-ratio: 1;
   bottom: 12%;
-  left: 21%;
+  left: 43.5%;
   border-radius: 50%;
   background: var(--ink);
 }
@@ -1069,19 +1057,19 @@ body {
 
 }
 
-.mirror > div {
+.mirror > i {
   background: var(--facet);
   --facet: var(--blue);
 }
 
-.mirror > div:nth-child(5n + 2) { --facet: var(--mint); }
-.mirror > div:nth-child(7n + 1) { --facet: var(--navy); }
-.mirror > div:nth-child(5n) { --facet: var(--gold); }
-.mirror > div:nth-child(7n) { --facet: var(--red); }
-.mirror > div:nth-child(11n) { --facet: var(--gray); }
-.mirror > div:nth-child(13n + 3) { --facet: var(--royal); }
-.mirror > div:nth-child(13n + 4) { --facet: var(--mint); }
-.mirror > div:nth-child(11n + 6) { --facet: var(--ink); }
+.mirror > i:nth-child(5n + 2) { --facet: var(--mint); }
+.mirror > i:nth-child(7n + 1) { --facet: var(--navy); }
+.mirror > i:nth-child(5n) { --facet: var(--gold); }
+.mirror > i:nth-child(7n) { --facet: var(--red); }
+.mirror > i:nth-child(11n) { --facet: #947d5c; }
+.mirror > i:nth-child(13n + 3) { --facet: var(--royal); }
+.mirror > i:nth-child(13n + 4) { --facet: var(--mint); }
+.mirror > i:nth-child(11n + 6) { --facet: var(--ink); }
 
 /* ---------- Пластинка, звезда, окружности ---------- */
 .vinyl::before, .star::before, .rings::before {
@@ -1094,8 +1082,8 @@ body {
 .vinyl::before {
   background:
     radial-gradient(var(--ink) 3%, var(--mint) 3% 20%, var(--red) 20% 27%, transparent 27%),
-    conic-gradient(transparent 8%, var(--gray) 12%, transparent 17% 58%, var(--gray) 62%, transparent 67%),
-    repeating-radial-gradient(var(--ink) 0 4%, #000 4% 5%);
+    conic-gradient(transparent 8%, rgb(255 255 255 / 4.31%) 12%, transparent 17% 58%, rgb(255 255 255 / 4.31%) 62%, transparent 67%),
+    repeating-radial-gradient(#201c1e 0 4%, #000 4% 5%);
 }
 
 .star::before {
@@ -1111,7 +1099,7 @@ body {
 
 .rings::before {
   background: repeating-radial-gradient(circle closest-side,
-    var(--mint) 0 5%, transparent 5% 16%);
+    var(--mint) 0 1.5%, transparent 1.5% 15%);
 }
 
 .half {
@@ -1147,7 +1135,6 @@ body {
   transform: skewX(-26deg);
 }
 
-
 .up .arrow { rotate: 90deg; }
 .return .arrow { rotate: -35deg; }
 
@@ -1158,18 +1145,18 @@ body {
   justify-content: space-evenly;
 }
 
-.meters > div {
+.meters > i {
   width: 6%;
   height: 85%;
   background: var(--blue);
 }
 
-.meters > div:nth-child(even) {
+.meters > i:nth-child(even) {
   height: 60%;
   background: var(--orange);
 }
 
-.sequence > div {
+.sequence > i {
   width: 13%;
   aspect-ratio: 1;
   background: var(--royal);
@@ -1202,22 +1189,19 @@ body {
 
 /* Горизонтальная лента из 12 кадров. Ячейка показывает один цвет. */
 .globe .mirror {
-  gap: calc(var(--tile) * 0.008);
+  border: 1px solid var(--navy);
 }
 
-.globe .mirror > div {
+.globe .mirror > i {
   background-image: linear-gradient(to right,
     var(--navy) 0 8.333%, var(--blue) 8.333% 16.667%,
     var(--mint) 16.667% 25%, var(--royal) 25% 33.333%,
     var(--gold) 33.333% 41.667%, var(--orange) 41.667% 50%,
     var(--red) 50% 58.333%, var(--gold) 58.333% 66.667%,
-    var(--mint) 66.667% 75%, var(--blue) 75% 83.333%,
+    #72babb 66.667% 75%, var(--blue) 75% 83.333%,
     var(--royal) 83.333% 91.667%, var(--ink) 91.667% 100%);
   background-size: 1200% 100%;
 }
-
-.globe .mirror > div:nth-child(5n) { opacity: 0.55; }
-.globe .mirror > div:nth-child(7n) { opacity: 0.75; }
 
 /* Голова и силуэт танцора */
 .dance::before, .dance::after {
@@ -1287,7 +1271,7 @@ body {
   content: none;
 }
 
-.finale .rings > div {
+.finale .rings > i {
   position: absolute;
   width: 96%;
   aspect-ratio: 1;
@@ -1296,12 +1280,12 @@ body {
   scale: var(--radius);
 }
 
-.rings > div:nth-child(1) { --radius: 0.15; }
-.rings > div:nth-child(2) { --radius: 0.31; }
-.rings > div:nth-child(3) { --radius: 0.47; }
-.rings > div:nth-child(4) { --radius: 0.63; }
-.rings > div:nth-child(5) { --radius: 0.79; }
-.rings > div:nth-child(6) { --radius: 0.95; }
+.rings > i:nth-child(1) { --radius: 0.15; }
+.rings > i:nth-child(2) { --radius: 0.31; }
+.rings > i:nth-child(3) { --radius: 0.47; }
+.rings > i:nth-child(4) { --radius: 0.63; }
+.rings > i:nth-child(5) { --radius: 0.79; }
+.rings > i:nth-child(6) { --radius: 0.95; }
 
 .finale .cell--dots {
   display: grid;
@@ -1309,7 +1293,7 @@ body {
   align-items: center;
 }
 
-.finale .cell--dots > div {
+.finale .cell--dots > i {
   height: 100%;
   background: radial-gradient(circle, var(--mint) var(--size), transparent calc(var(--size) + 3%)) 0 50% / 20% 100%;
 }
@@ -1329,10 +1313,9 @@ body {
     "contact contact contact contact sponsor sponsor sponsor power power power"
     "legal legal legal legal legal legal legal legal legal legal";
   grid-template-rows: var(--tile) auto auto;
-  background: var(--ink);
+  background: #000;
   color: var(--mint);
-  font-size: clamp(17px, 1.45vw, 36px);
-  font-weight: 300;
+  font-size: 1.48vw;
   line-height: 1.25;
 }
 
@@ -1354,59 +1337,43 @@ body {
 
 .coda-name {
   grid-area: logo;
-  background: var(--ink);
-  font-size: calc(var(--tile) * 0.77);
+  background: #000;
+  font-size: calc(var(--tile) * 0.8);
 }
 
 .coda-date {
   grid-area: date;
   background: var(--gold);
   color: var(--ink);
-  font-size: calc(var(--tile) * 0.55);
+  font-size: calc(var(--tile) * 0.63);
 }
 
 .contact, .sponsor, .power {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.55em;
-  padding: clamp(18px, 1.85vw, 46px);
+  text-align: center;
+  gap: 0.4em;
+  padding: 0.6em 0.25em;
+  font-weight: 400;
 }
 
-.station h2 {
-  font-size: 1.21em;
-  font-weight: 200;
-  line-height: 1.12;
-  letter-spacing: 0.025em;
+.station h2, .contact a, .sponsor-name {
+  font-size: 1.43em;
+  line-height: 1.14;
 }
 
 .contact {
   grid-area: contact;
-  font-style: normal;
-  color: var(--ink);
-  background: var(--mint);
-}
-
-.contact a {
-  font-size: 1.24em;
-  font-weight: 200;
-}
-
-.contact .arrow {
-  margin: 0.5em 0 0.5em 0.65em;
+  color: #000;
+  background: var(--contact-mint);
 }
 
 .sponsor {
   grid-area: sponsor;
-  color: var(--ink);
+  color: #000;
   background: var(--orange);
-}
-
-.sponsor-name {
-  font-size: 2em;
-  font-weight: 100;
-  line-height: 1.05;
 }
 
 .power {
@@ -1414,13 +1381,16 @@ body {
   background: var(--navy);
 }
 
+.sponsor p:last-child, .power p {
+  text-wrap: balance;
+}
+
 .indicators {
   display: flex;
   gap: 0.46em;
-  margin-block: 0.35em;
 }
 
-.indicators > div {
+.indicators > i {
   width: 1.12em;
   aspect-ratio: 1;
   background: var(--blue);
@@ -1428,17 +1398,49 @@ body {
 
 .copyright {
   grid-area: legal;
-  padding: 1em clamp(18px, 1.85vw, 46px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-weight: 200;
+  padding: 1em;
+  text-align: center;
+  font-size: 1.42em;
+  font-weight: 400;
 }
 
-.copyright::after {
-  content: "";
-  width: 1em;
-  aspect-ratio: 1;
-  background: var(--mint);
-  border-radius: 50%;
+.footer-art {
+  display: flex;
+  align-items: center;
+  gap: 1.65em;
+  height: 2em;
+  pointer-events: none;
 }
+
+.footer-art .arrow {
+  --tile: 3em;
+  color: var(--navy);
+  height: 0.085em;
+}
+
+.footer-art .star, .marbles {
+  width: 1.8em;
+  aspect-ratio: 1;
+}
+
+.footer-art .star::before { background: var(--gold); }
+
+.marbles {
+  background:
+    radial-gradient(circle at 30% 65%, var(--red) 0 25%, transparent 26%),
+    radial-gradient(circle at 69% 65%, var(--orange) 0 23%, transparent 24%),
+    radial-gradient(circle at 50% 28%, var(--navy) 0 19%, transparent 20%);
+}
+
+.cell--date, .cell--side, .cell--title, .cell--rotated,
+.name, .sequence.ticker, .vertical, .coda-date {
+  font-weight: 400;
+}
+
+.finale .vinyl { background: var(--navy); }
+.moon, .meters { background: #000; }
+
+.sequence > i:nth-child(2), .indicators > i:nth-child(2) { background: #544596; }
+.sequence > i:nth-child(3), .indicators > i:nth-child(3) { background: var(--red); }
+.sequence > i:nth-child(4), .indicators > i:nth-child(4) { background: #784a91; }
+.sequence > i:nth-child(5), .indicators > i:nth-child(5) { background: var(--blue); }

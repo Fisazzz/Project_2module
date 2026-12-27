@@ -57,7 +57,7 @@
     --x: 3;
     --y: 5;
   }
-  .item-syllables {
+  .item-asterisk {
     --x: 4;
     --y: 5;
     --h: 8;
@@ -295,19 +295,16 @@
   .item-title {
     --x: 1;
     --y: 5;
-    --w: 2;
+    --w: 3;
   }
-  .item-date-a {
-    --x: 3;
-    --y: 5;
-  }
+  .item-date-a, .item-asterisk::after { display: none; }
   .item-glow {
     --x: 4;
     --y: 5;
   }
 
   /* Ряды 3–4 */
-  .item-syllables {
+  .item-asterisk {
     --x: 4;
     --y: 9;
     --h: 8;
@@ -426,14 +423,19 @@
       "sun half sequence corner";
   }
 
-  .finale .bands, .finale .last {
+  .finale .spray, .finale .bands, .finale .last {
     display: none;
   }
 }
 
 /* На узком экране точка делит ячейку с первой двойкой */
 @media (max-width: 1024px) {
+  .cell--side { font-size: calc(var(--tile) * 0.245); }
+  .number span { right: calc(var(--tile) * 0.045); }
+  .first span { right: calc(var(--tile) * 0.135); }
+
   .period {
+    pointer-events: none;
     grid-area: second;
     z-index: 1;
   }
@@ -474,6 +476,7 @@
 @media (max-width: 1024px) {
   .station {
     --tile: calc(100vw / 6);
+    font-size: 2vw;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-areas:
       "logo logo logo logo logo star"
@@ -499,6 +502,7 @@
 @media (max-width: 600px) {
   .station {
     --tile: 25vw;
+    font-size: 3.65vw;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-areas:
       "logo logo logo logo"
@@ -510,12 +514,44 @@
     grid-template-rows: var(--tile) auto var(--tile) auto auto auto;
   }
 
-  .contact, .sponsor, .power { padding: 14px 18px; gap: 0.4em; }
   .station h2 { font-size: min(5vw, 21px); }
-  .station .arrow { margin-block: 0.3em; }
-  .sponsor p, .power p { text-wrap: balance; }
   .coda-name { font-size: 15vw; }
   .coda-date { font-size: 13vw; }
-  .contact a { font-size: min(5.8vw, 24px); }
   .copyright { font-size: min(4.5vw, 18px); }
+  .contact, .sponsor, .power {
+    align-items: flex-start;
+    text-align: left;
+    padding: 2.4vw;
+  }
+
+  .contact a, .sponsor-name { font-size: 4.7vw; }
+  .item-title {
+    background: linear-gradient(90deg, var(--orange) 33.333%, transparent 33.333%);
+    font-size: 7.4vw;
+  }
+  .lo, .vi { font-size: 16vw; }
+  .lo { justify-items: start; padding-left: 0.6vw; }
+  .rhythm .vi {
+    overflow: visible;
+    background-image: linear-gradient(transparent, transparent), radial-gradient(ellipse, var(--orange), var(--red) 55%);
+  }
+  .vi span { position: absolute; right: 102%; }
+  .name { font-size: 8.6vw; padding-left: 0; }
+  .vertical { font-size: 5.3vw; }
+  .ri, .tm { font-size: 17vw; background-color: var(--gold); }
+  .first { background: var(--blue); }
+  .first span { right: 5vw; }
+  .finale .second { overflow: visible; }
+  .second span { right: 18vw; }
+  .period::after { right: 44%; }
+  .item-stack { padding-left: 5vw; }
+  .item-strip { background: linear-gradient(90deg, var(--gold) 19%, transparent 19%); }
+  .third, .fourth { grid-area: third; width: 50%; font-size: 22vw; }
+  .third span, .fourth span { right: 0; }
+  .fourth { justify-self: end; background: none; }
+  .finale::after {
+    content: "";
+    grid-area: fourth;
+    background: linear-gradient(var(--gold) 45%, var(--navy) 45%);
+  }
 }
