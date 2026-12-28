@@ -272,21 +272,21 @@
   65% { background-color: var(--orange); }
 }
 
-.mirror > i:nth-child(5n + 1), .mirror > i:nth-child(7n) {
+.mirror > div:nth-child(5n + 1), .mirror > div:nth-child(7n) {
   animation: shimmer 3.2s ease-in-out infinite alternate;
 }
 
-.mirror > i:nth-child(3n) { animation-delay: -2s; }
-.mirror > i:nth-child(4n) { animation-delay: -3.5s; }
-.mirror > i:nth-child(9n) { animation-direction: alternate-reverse; }
+.mirror > div:nth-child(3n) { animation-delay: -2s; }
+.mirror > div:nth-child(4n) { animation-delay: -3.5s; }
+.mirror > div:nth-child(9n) { animation-direction: alternate-reverse; }
 
-.meters > i {
+.meters > div {
   animation: equalize 0.48s ease-in-out infinite alternate;
 }
 
-.meters > i:nth-child(even) { animation-duration: 0.34s; }
-.meters > i:nth-child(3n) { animation-delay: -0.5s; }
-.meters > i:nth-child(4n + 1) { animation-delay: -0.8s; }
+.meters > div:nth-child(even) { animation-duration: 0.34s; }
+.meters > div:nth-child(3n) { animation-delay: -0.5s; }
+.meters > div:nth-child(4n + 1) { animation-delay: -0.8s; }
 
 @keyframes chase {
   25% { background-color: var(--red); }
@@ -306,7 +306,7 @@
   80% { transform: translateY(-0.035em); }
 }
 
-.lo span, .tm span, .number span {
+.lo > span, .tm span, .number span {
   animation: nod 3.6s ease-in-out infinite;
 }
 
@@ -330,34 +330,34 @@
   to { background-position: 100% 0; }
 }
 
-.globe .mirror > i {
+.globe .mirror > div {
   animation: mirror-frames 3.6s steps(12, jump-none) infinite;
   animation-delay: calc((var(--column, 0) * -0.4s + var(--offset, 0s)) * 0.75);
 }
 
-.globe .mirror > i:nth-child(12n + 2)  { --column: 1; }
-.globe .mirror > i:nth-child(12n + 3)  { --column: 2; }
-.globe .mirror > i:nth-child(12n + 4)  { --column: 3; }
-.globe .mirror > i:nth-child(12n + 5)  { --column: 4; }
-.globe .mirror > i:nth-child(12n + 6)  { --column: 5; }
-.globe .mirror > i:nth-child(12n + 7)  { --column: 6; }
-.globe .mirror > i:nth-child(12n + 8)  { --column: 7; }
-.globe .mirror > i:nth-child(12n + 9)  { --column: 8; }
-.globe .mirror > i:nth-child(12n + 10) { --column: 9; }
-.globe .mirror > i:nth-child(12n + 11) { --column: 10; }
-.globe .mirror > i:nth-child(12n)      { --column: 11; }
+.globe .mirror > div:nth-child(12n + 2)  { --column: 1; }
+.globe .mirror > div:nth-child(12n + 3)  { --column: 2; }
+.globe .mirror > div:nth-child(12n + 4)  { --column: 3; }
+.globe .mirror > div:nth-child(12n + 5)  { --column: 4; }
+.globe .mirror > div:nth-child(12n + 6)  { --column: 5; }
+.globe .mirror > div:nth-child(12n + 7)  { --column: 6; }
+.globe .mirror > div:nth-child(12n + 8)  { --column: 7; }
+.globe .mirror > div:nth-child(12n + 9)  { --column: 8; }
+.globe .mirror > div:nth-child(12n + 10) { --column: 9; }
+.globe .mirror > div:nth-child(12n + 11) { --column: 10; }
+.globe .mirror > div:nth-child(12n)      { --column: 11; }
 
-.globe .mirror > i:nth-child(n + 13)  { --offset: -0.4s; }
-.globe .mirror > i:nth-child(n + 25)  { --offset: -1.2s; }
-.globe .mirror > i:nth-child(n + 37)  { --offset: -0.8s; }
-.globe .mirror > i:nth-child(n + 49)  { --offset: -1.6s; }
-.globe .mirror > i:nth-child(n + 61)  { --offset: -2s; }
-.globe .mirror > i:nth-child(n + 73)  { --offset: -1.2s; }
-.globe .mirror > i:nth-child(n + 85)  { --offset: -0.8s; }
-.globe .mirror > i:nth-child(n + 97)  { --offset: -1.2s; }
-.globe .mirror > i:nth-child(n + 109) { --offset: -0.4s; }
-.globe .mirror > i:nth-child(n + 121) { --offset: 0s; }
-.globe .mirror > i:nth-child(n + 133) { --offset: -0.8s; }
+.globe .mirror > div:nth-child(n + 13)  { --offset: -0.4s; }
+.globe .mirror > div:nth-child(n + 25)  { --offset: -1.2s; }
+.globe .mirror > div:nth-child(n + 37)  { --offset: -0.8s; }
+.globe .mirror > div:nth-child(n + 49)  { --offset: -1.6s; }
+.globe .mirror > div:nth-child(n + 61)  { --offset: -2s; }
+.globe .mirror > div:nth-child(n + 73)  { --offset: -1.2s; }
+.globe .mirror > div:nth-child(n + 85)  { --offset: -0.8s; }
+.globe .mirror > div:nth-child(n + 97)  { --offset: -1.2s; }
+.globe .mirror > div:nth-child(n + 109) { --offset: -0.4s; }
+.globe .mirror > div:nth-child(n + 121) { --offset: 0s; }
+.globe .mirror > div:nth-child(n + 133) { --offset: -0.8s; }
 
 @keyframes dance-pose {
   25%, 75% {
@@ -527,18 +527,18 @@
   85% { background-color: var(--mint); }
 }
 
-.finale .mirror > i {
+.finale .mirror > div {
   animation: reflection 1.6s ease-in-out infinite;
   animation-delay: calc((var(--phase, 0s) + var(--row, 0s) + var(--shift, 0s)) * 2 / 3);
 }
 
-.finale .mirror > i:nth-child(6n + 2) { --phase: -2s; }
-.finale .mirror > i:nth-child(6n + 3) { --phase: -1.6s; }
-.finale .mirror > i:nth-child(6n + 4) { --phase: -1.2s; }
-.finale .mirror > i:nth-child(6n + 5) { --phase: -0.8s; }
-.finale .mirror > i:nth-child(6n) { --phase: -0.4s; }
-.finale .mirror > i:nth-child(n + 13) { --row: -0.16s; }
-.finale .mirror > i:nth-child(n + 25) { --row: -0.32s; }
+.finale .mirror > div:nth-child(6n + 2) { --phase: -2s; }
+.finale .mirror > div:nth-child(6n + 3) { --phase: -1.6s; }
+.finale .mirror > div:nth-child(6n + 4) { --phase: -1.2s; }
+.finale .mirror > div:nth-child(6n + 5) { --phase: -0.8s; }
+.finale .mirror > div:nth-child(6n) { --phase: -0.4s; }
+.finale .mirror > div:nth-child(n + 13) { --row: -0.16s; }
+.finale .mirror > div:nth-child(n + 25) { --row: -0.32s; }
 .finale .moon .mirror { --shift: -1s; }
 
 @keyframes ripple {
@@ -547,15 +547,15 @@
   to { scale: 1; opacity: 0; }
 }
 
-.finale .rings > i {
+.finale .rings > div {
   animation: ripple 2.4s linear infinite;
 }
 
-.rings > i:nth-child(2) { animation-delay: -0.4s; }
-.rings > i:nth-child(3) { animation-delay: -0.8s; }
-.rings > i:nth-child(4) { animation-delay: -1.2s; }
-.rings > i:nth-child(5) { animation-delay: -1.6s; }
-.rings > i:nth-child(6) { animation-delay: -2s; }
+.rings > div:nth-child(2) { animation-delay: -0.4s; }
+.rings > div:nth-child(3) { animation-delay: -0.8s; }
+.rings > div:nth-child(4) { animation-delay: -1.2s; }
+.rings > div:nth-child(5) { animation-delay: -1.6s; }
+.rings > div:nth-child(6) { animation-delay: -2s; }
 
 @property --size {
   syntax: "<percentage>";
@@ -568,33 +568,33 @@
   35% { --size: 60%; }
 }
 
-.finale .cell--dots > i {
+.finale .cell--dots > div {
   animation: dot-row 1.2s ease-in-out infinite;
 }
 
-.finale .sequence > i {
+.finale .sequence > div {
   animation: chase 1.2s ease-in-out infinite;
 }
 
-.indicators > i {
+.indicators > div {
   animation: chase 1.8s ease-in-out infinite;
 }
 
-.indicators > i:nth-child(2) { animation-delay: -1.5s; }
-.indicators > i:nth-child(3) { animation-delay: -1.2s; }
-.indicators > i:nth-child(4) { animation-delay: -0.9s; }
-.indicators > i:nth-child(5) { animation-delay: -0.6s; }
+.indicators > div:nth-child(2) { animation-delay: -1.5s; }
+.indicators > div:nth-child(3) { animation-delay: -1.2s; }
+.indicators > div:nth-child(4) { animation-delay: -0.9s; }
+.indicators > div:nth-child(5) { animation-delay: -0.6s; }
 
-.finale :is(.cell--dots, .sequence) > i {
+.finale :is(.cell--dots, .sequence) > div {
   animation-delay: calc(var(--start, 0s) + var(--step, 0s));
 }
-.finale :is(.cell--dots, .sequence) > i:nth-child(2) { --step: -1s; }
-.finale :is(.cell--dots, .sequence) > i:nth-child(3) { --step: -0.8s; }
-.finale :is(.cell--dots, .sequence) > i:nth-child(4) { --step: -0.6s; }
-.finale :is(.cell--dots, .sequence) > i:nth-child(5) { --step: -0.4s; }
+.finale :is(.cell--dots, .sequence) > div:nth-child(2) { --step: -1s; }
+.finale :is(.cell--dots, .sequence) > div:nth-child(3) { --step: -0.8s; }
+.finale :is(.cell--dots, .sequence) > div:nth-child(4) { --step: -0.6s; }
+.finale :is(.cell--dots, .sequence) > div:nth-child(5) { --step: -0.4s; }
 .finale .sequence { --start: -0.35s; }
 .finale .echo { --start: -0.65s; }
-.finale .echo > i { animation-direction: reverse; }
+.finale .echo > div { animation-direction: reverse; }
 
 @keyframes checker-color {
   0% { background-color: var(--mint); }
@@ -658,12 +658,11 @@
 .footer-art .marbles { animation: tumble 4.2s ease-in-out -2.6s infinite; }
 
 @media (hover: hover) and (pointer: fine) {
-  .item-moon-a, .item-block-a, .item-dots-b, .item-arrow-e {
+  .item-moon-a, .item-block-a {
     transition: background-color 0.3s ease;
   }
-  .item-moon-a:hover, .item-arrow-e:hover { background-color: color-mix(in srgb, var(--blue), white 35%); }
+  .item-moon-a:hover { background-color: color-mix(in srgb, var(--blue), white 35%); }
   .item-block-a:hover { background-color: color-mix(in srgb, var(--orange), white 35%); }
-  .item-dots-b:hover { background-color: color-mix(in srgb, var(--gold), white 35%); }
 }
 
 .contact a:hover, .contact a:focus-visible {
@@ -699,7 +698,7 @@
     scale: 1.36;
   }
 
-  .ticker:hover span, .globe:hover .mirror > i,
+  .ticker:hover span, .globe:hover .mirror > div,
   .dance:hover::before, .dance:hover::after,
   .morph:hover::before {
     animation-play-state: paused;
@@ -707,7 +706,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mosaic > i:active { filter: brightness(1.15); }
+  .mosaic > div:active { filter: brightness(1.15); }
   .coda-date:active span { scale: 1.13; }
 }
 
@@ -737,7 +736,7 @@
     transition: none !important;
   }
 
-  .globe .mirror > i {
+  .globe .mirror > div {
     background-image: none;
   }
 }
