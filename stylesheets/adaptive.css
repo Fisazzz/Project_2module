@@ -504,7 +504,7 @@
     background-image: linear-gradient(transparent, transparent), radial-gradient(ellipse, var(--orange), var(--red) 55%);
   }
   .vi span { display: none; }
-  .name { font-size: 6.6vw; padding-left: var(--tile); letter-spacing: 0; }
+  .name { font-size: 6.6vw; letter-spacing: 0; }
   .vertical { font-size: 5.3vw; }
   .ri, .tm { font-size: 17vw; background-color: var(--gold); }
   .first, .second { grid-area: first; background: var(--blue); }

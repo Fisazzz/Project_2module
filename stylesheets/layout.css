@@ -2,7 +2,7 @@
 @font-face {
   font-family: Inter;
   src: url("../fonts/Inter.ttf") format("truetype");
-  font-weight: 300 400;
+  font-weight: 200 400;
   font-display: swap;
 }
 
@@ -447,7 +447,7 @@ body {
 }
 
 .cell--glyph, .lo, .vi, .ri, .tm, .number, .coda-name, .coda-date {
-  font-weight: 300;
+  font-weight: 200;
 }
 
 .cell--glyph {
@@ -864,7 +864,7 @@ body {
 }
 
 .name {
-  padding-left: calc(var(--tile) * 0.9);
+  padding-left: var(--tile);
   font-size: calc(var(--tile) * 0.28);
   letter-spacing: 0.04em;
   background: linear-gradient(90deg, var(--orange) var(--tile), transparent var(--tile));
