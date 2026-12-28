@@ -2,7 +2,7 @@
 @font-face {
   font-family: Inter;
   src: url("../fonts/Inter.ttf") format("truetype");
-  font-weight: 400;
+  font-weight: 300 400;
   font-display: swap;
 }
 
@@ -444,6 +444,10 @@ body {
 .cell--rotated {
   overflow: visible;
   white-space: nowrap;
+}
+
+.cell--glyph, .lo, .vi, .ri, .tm, .number, .coda-name, .coda-date {
+  font-weight: 300;
 }
 
 .cell--glyph {
