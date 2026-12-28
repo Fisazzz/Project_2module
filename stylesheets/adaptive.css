@@ -1,4 +1,4 @@
-/* ---------- Планшет ---------- */
+/* ИИ: ChatGPT изменил раскладку для узких экранов. README №1, 3. */
 @media (600px < width <= 1024px) {
   .poster {
     --cols: 6;
@@ -6,7 +6,6 @@
     --aspect: 2 / 3;
   }
 
-  /* Скрытые блоки */
   .item-arrow-c,
   .item-date-b,
   .item-date-c,
@@ -18,7 +17,6 @@
     display: none;
   }
 
-  /* Ряд 1 */
   .item-moon-a {
     --x: 1;
     --y: 1;
@@ -44,7 +42,6 @@
     --y: 1;
   }
 
-  /* Ряд 2 */
   .item-block-a {
     --x: 1;
     --y: 5;
@@ -68,7 +65,6 @@
     --w: 2;
   }
 
-  /* Ряд 3 */
   .item-wedge {
     --x: 5;
     --y: 9;
@@ -78,7 +74,6 @@
     --y: 9;
   }
 
-  /* Ряд 4 */
   .item-block-e {
     --x: 2;
     --y: 13;
@@ -94,7 +89,6 @@
     --h: 3;
   }
 
-  /* Ряд 5 */
   .item-block-b {
     --x: 2;
     --y: 17;
@@ -114,7 +108,6 @@
     --h: 5;
   }
 
-  /* Ряд 6 */
   .item-block-f {
     --x: 1;
     --y: 21;
@@ -132,7 +125,6 @@
     --y: 21;
   }
 
-  /* Ряд 7 */
   .item-dots-d {
     --x: 1;
     --y: 25;
@@ -159,7 +151,6 @@
     --y: 25;
   }
 
-  /* Ряд 8 */
   .item-arch {
     --x: 1;
     --y: 29;
@@ -185,7 +176,6 @@
     --y: 29;
   }
 
-  /* Ряд 9 */
   .item-moon-b {
     --x: 1;
     --y: 33;
@@ -203,7 +193,6 @@
     --y: 33;
   }
 
-  /* Крупный текст */
   .item-side {
     --x: 1;
     --y: 7;
@@ -238,7 +227,6 @@
   }
 }
 
-/* ---------- Мобильный ---------- */
 @media (max-width: 600px) {
   .poster {
     --cols: 4;
@@ -246,7 +234,6 @@
     --aspect: 2 / 5;
   }
 
-  /* Скрытые блоки */
   .item-arrow-b,
   .item-arrow-c,
   .item-arrow-d,
@@ -273,7 +260,6 @@
     display: none;
   }
 
-  /* Ряд 1 */
   .item-moon-a {
     --x: 1;
     --y: 1;
@@ -291,26 +277,20 @@
     --y: 1;
   }
 
-  /* Ряд 2 */
-  .item-title {
-    --x: 1;
-    --y: 5;
-    --w: 3;
-  }
-  .item-date-a, .item-asterisk::after { display: none; }
+  .item-title { --x: 1; --y: 5; --w: 1; background: var(--orange); }
+  .item-date-a { --x: 2; --y: 5; --w: 2; }
+  .item-title .word, .item-asterisk::after { display: none; }
   .item-glow {
     --x: 4;
     --y: 5;
   }
 
-  /* Ряды 3–4 */
   .item-asterisk {
     --x: 4;
     --y: 9;
     --h: 8;
   }
 
-  /* Ряды 5–7 */
   .item-block-b { --x: 2; --y: 17; }
   .item-block-c { --x: 3; --y: 17; }
   .item-block-d { --x: 4; --y: 17; }
@@ -319,7 +299,6 @@
   .item-frame   { --x: 1; --y: 25; }
   .item-arrow-e { --x: 2; --y: 25; }
 
-  /* Ряды 8–10 */
   .item-halo    { --x: 1; --y: 29; }
   .item-pair    { --x: 2; --y: 29; }
   .item-balls   { --x: 3; --y: 29; --w: 2; --h: 4; align-items: center; padding-top: 0; }
@@ -331,7 +310,6 @@
   .item-slab    { --x: 3; --y: 37; }
   .item-strip   { --x: 4; --y: 37; }
 
-  /* Текст */
   .item-side     { --x: 1; --y: 9; --h: 12; }
   .item-ve       { --x: 2; --y: 9; --w: 2; padding: 0; }
   .item-che      { --x: 2; --y: 13; --w: 2; }
@@ -341,7 +319,6 @@
   .cell--glyph { justify-content: center; }
 }
 
-/* ---------- Геометрия ритма: шесть колонок ---------- */
 @media (600px < width <= 1024px) {
   .mosaic {
     grid-template-rows: repeat(9, 1fr);
@@ -364,7 +341,6 @@
     display: none;
   }
 
-
   .finale {
     grid-template-areas:
       "half spray stamp waves waves waves"
@@ -383,7 +359,6 @@
   }
 }
 
-/* ---------- Узкий плакат: четыре колонки ---------- */
 @media (max-width: 600px) {
   .mosaic {
     grid-template-rows: repeat(10, 1fr);
@@ -428,11 +403,10 @@
   }
 }
 
-/* На узком экране точка делит ячейку с первой двойкой */
 @media (max-width: 1024px) {
   .cell--side { font-size: calc(var(--tile) * 0.245); }
   .number span { right: calc(var(--tile) * 0.045); }
-  .first span { right: calc(var(--tile) * 0.135); }
+  .first span { right: calc(var(--tile) * 0.04); }
 
   .period {
     pointer-events: none;
@@ -448,9 +422,8 @@
 }
 
 @media (max-width: 600px) {
-  .number {
-    font-size: calc(var(--tile) * 1.1);
-  }
+  .number { font-size: 19vw; width: 50%; }
+  .number span, .first span { right: 0; }
 }
 
 @media (max-width: 1024px) {
@@ -460,7 +433,7 @@
   }
 
 }
-/* Без прокрутки в каждом модуле остаётся одна целая надпись */
+
 @media (prefers-reduced-motion: reduce) {
   .ticker span + span, .ticker small {
     display: none;
@@ -472,7 +445,6 @@
   }
 }
 
-/* Станция на планшете и телефоне */
 @media (max-width: 1024px) {
   .station {
     --tile: calc(100vw / 6);
@@ -515,9 +487,9 @@
   }
 
   .station h2 { font-size: min(5vw, 21px); }
-  .coda-name { font-size: 15vw; }
+  .coda-name { font-size: 14vw; }
   .coda-date { font-size: 13vw; }
-  .copyright { font-size: min(4.5vw, 18px); }
+  .copyright { font-size: min(4.2vw, 18px); }
   .contact, .sponsor, .power {
     align-items: flex-start;
     text-align: left;
@@ -525,30 +497,24 @@
   }
 
   .contact a, .sponsor-name { font-size: 4.7vw; }
-  .item-title {
-    background: linear-gradient(90deg, var(--orange) 33.333%, transparent 33.333%);
-    font-size: 7.4vw;
-  }
-  .lo, .vi { font-size: 16vw; }
+  .lo, .vi { font-size: 15.6vw; }
   .lo { justify-items: start; padding-left: 0.6vw; }
   .rhythm .vi {
+    padding-left: 0;
     overflow: visible;
     background-image: linear-gradient(transparent, transparent), radial-gradient(ellipse, var(--orange), var(--red) 55%);
   }
   .vi span { position: absolute; right: 102%; }
-  .name { font-size: 8.6vw; padding-left: 0; }
+  .name { font-size: 8vw; padding-left: 0; }
   .vertical { font-size: 5.3vw; }
   .ri, .tm { font-size: 17vw; background-color: var(--gold); }
-  .first { background: var(--blue); }
-  .first span { right: 5vw; }
-  .finale .second { overflow: visible; }
-  .second span { right: 18vw; }
+  .first, .second { grid-area: first; background: var(--blue); }
+  .second, .fourth { justify-self: end; }
+  .fourth { grid-area: third; background: none; }
+  .period { background: var(--orange); border-radius: 0 50% 0 0; }
   .period::after { right: 44%; }
   .item-stack { padding-left: 5vw; }
   .item-strip { background: linear-gradient(90deg, var(--gold) 19%, transparent 19%); }
-  .third, .fourth { grid-area: third; width: 50%; font-size: 22vw; }
-  .third span, .fourth span { right: 0; }
-  .fourth { justify-self: end; background: none; }
   .finale::after {
     content: "";
     grid-area: fourth;

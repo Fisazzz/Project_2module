@@ -1,9 +1,4 @@
-/* ==========================================================================
-   animation.css — все анимации плаката (только CSS, без JavaScript)
-   ========================================================================== */
-
-/* ---------- Keyframes ---------- */
-
+/* ИИ: ChatGPT доработал движение фигур и текста. README №2, 4. */
 @keyframes tile-in {
   from {
     opacity: 0;
@@ -46,10 +41,10 @@
 
 @keyframes arrow-slide {
   from {
-    transform: translateX(calc(var(--tile) * -0.12));
+    transform: translateX(calc(var(--tile) * var(--swing, 0.12) * -1));
   }
   to {
-    transform: translateX(calc(var(--tile) * 0.12));
+    transform: translateX(calc(var(--tile) * var(--swing, 0.12)));
   }
 }
 
@@ -98,14 +93,11 @@
   }
 }
 
-/* ---------- 1. Плавное появление блоков (staggered reveal) ---------- */
-
 .cell {
   animation: tile-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc((var(--x) + var(--y) / 4) * 45ms);
 }
 
-/* Полукруги неподвижны, крупный текст появляется по буквам */
 .cell--bulge,
 .cell--arch,
 .cell--notch,
@@ -115,8 +107,6 @@
 .cell--rotated {
   animation: none;
 }
-
-/* ---------- 2. Дыхание / пульсация кругов и точек ---------- */
 
 .cell--moon::before,
 .cell--halo::before,
@@ -154,8 +144,6 @@
   animation-delay: -3s;
 }
 
-/* ---------- 3. Движение стрелок туда-сюда ---------- */
-
 .arrow {
   animation: arrow-slide 2.2s ease-in-out infinite alternate;
 }
@@ -170,10 +158,9 @@
   animation-delay: -1.1s;
 }
 
-/* ---------- 4. Лёгкое плавание крупных фигур ---------- */
+.cell--wedge::before { animation: float 2s ease-in-out infinite alternate; }
 
-.cell--parallelogram::before,
-.cell--wedge::before {
+.cell--parallelogram::before {
   animation: float 7s ease-in-out infinite alternate;
 }
 
@@ -201,14 +188,10 @@
   animation: stripes-run 6s linear infinite;
 }
 
-/* ---------- 5. Цветовые переливы на градиентных блоках ---------- */
-
 .cell--fade::before,
 .item-asterisk::before {
   animation: gradient-shift 6s ease-in-out infinite alternate;
 }
-
-/* ---------- 6. Появление текста по буквам ---------- */
 
 .item-title {
   --word-delay: 1s;
@@ -268,7 +251,6 @@
   --i: 8;
 }
 
-/* ---------- Геометрия ритма ---------- */
 @keyframes spin {
   to { transform: rotate(1turn); }
 }
@@ -316,7 +298,7 @@
 }
 
 .period::after {
-  animation: grow 1.4s ease-in-out infinite alternate;
+  animation: grow 0.95s ease-in-out infinite alternate;
 }
 
 @keyframes nod {
@@ -332,7 +314,6 @@
 .third span { animation-delay: -2.9s; }
 .fourth span { animation-delay: -2.55s; }
 
-/* Бегущие строки: сдвиг на длину одной копии */
 @keyframes run-horizontal {
   to { transform: translateX(-100%); }
 }
@@ -341,10 +322,9 @@
   to { transform: translateY(-100%); }
 }
 
-.party span { animation: run-horizontal 7.2s linear infinite reverse; }
+.party span { animation: run-horizontal 3.6s linear infinite reverse; }
 .vertical span { animation: run-vertical 6s linear infinite; }
 
-/* Каждый шаг сдвигает рисунок на одну зеркальную плитку */
 @keyframes mirror-frames {
   from { background-position: 0 0; }
   to { background-position: 100% 0; }
@@ -379,7 +359,6 @@
 .globe .mirror > i:nth-child(n + 121) { --offset: 0s; }
 .globe .mirror > i:nth-child(n + 133) { --offset: -0.8s; }
 
-/* Смена поз без промежуточного изгиба силуэта */
 @keyframes dance-pose {
   25%, 75% {
     clip-path: polygon(8% 49%, 8% 39%, 41% 30%, 59% 30%, 92% 39%, 92% 49%,
@@ -411,16 +390,15 @@
   animation: silhouettes 2.5s steps(1) infinite;
 }
 
-/* Ритм двух последних экранов */
 .sequence span {
   animation: run-horizontal 4.7s linear infinite reverse;
 }
 
 .finale .vertical span {
-  animation: run-vertical 4.3s linear infinite reverse;
+  animation: run-vertical 2.2s linear infinite reverse;
 }
 
-.finale .star::before {
+.finale .star::before, .station > .star::before {
   animation-duration: 1.65s;
   animation-direction: normal;
 }
@@ -438,10 +416,10 @@
 }
 
 .finale .return .arrow {
+  --swing: 0.36;
   animation-direction: alternate-reverse;
 }
 
-/* Сдвиг на одну из шестнадцати пар полос без изменения угла */
 @keyframes travel {
   from { transform: translateX(0) skewX(-26deg); }
   to { transform: translateX(6.25%) skewX(-26deg); }
@@ -491,17 +469,16 @@
   animation-delay: -0.8s;
 }
 
-/* Точки идут волной сверху вниз и обратно */
 @keyframes dot-tide {
-  from { transform: translateY(3%) scaleY(1); }
-  to { transform: translateY(25%) scaleY(1.48); }
+  from { transform: scale(0.82); }
+  to { transform: scale(1); }
 }
 
-.mosaic .cell--dots::before {
+.rhythm .cell--dots::before {
   animation: dot-tide 1.5s ease-in-out infinite alternate;
 }
 
-.mosaic .echo::before {
+.rhythm .echo::before {
   animation-duration: 1.1s;
   animation-delay: -0.8s;
 }
@@ -524,8 +501,8 @@
 }
 
 @keyframes type-beat {
-  0%, 100% { scale: 1.02 1; }
-  48% { scale: 1.06 1.06; }
+  0%, 100% { scale: 1; }
+  48% { scale: 1.035; }
 }
 
 .name span {
@@ -536,7 +513,6 @@
   to { background-position-y: calc(var(--tile) / 2); }
 }
 
-/* Сигнал сдвигается на два полных периода, оба ряда идут синхронно */
 @keyframes signal {
   to { transform: translateX(-50%); }
 }
@@ -545,7 +521,6 @@
   animation: signal 1.9s linear infinite;
 }
 
-/* Скользящий блик на шести колонках зеркал */
 @keyframes reflection {
   0%, 56%, 100% { background-color: var(--facet); }
   74% { background-color: var(--gold); }
@@ -566,7 +541,6 @@
 .finale .mirror > i:nth-child(n + 25) { --row: -0.32s; }
 .finale .moon .mirror { --shift: -1s; }
 
-/* Шесть последовательных волн */
 @keyframes ripple {
   from { scale: 0.05; opacity: 0; }
   12%, 78% { opacity: 1; }
@@ -583,7 +557,6 @@
 .rings > i:nth-child(5) { animation-delay: -1.6s; }
 .rings > i:nth-child(6) { animation-delay: -2s; }
 
-/* Волна проходит по рядам точек и индикаторам */
 @property --size {
   syntax: "<percentage>";
   inherits: false;
@@ -623,7 +596,6 @@
 .finale .echo { --start: -0.65s; }
 .finale .echo > i { animation-direction: reverse; }
 
-/* Покадровые состояния цветной сетки и углового модуля */
 @keyframes checker-color {
   0% { background-color: var(--mint); }
   25% { background-color: var(--blue); }
@@ -651,13 +623,11 @@
   50% { translate: 0 -0.055em; }
 }
 
-.finale .cell--date span { animation: drift 2s ease-in-out infinite; }
+.finale .cell--date span { animation: drift 1.45s ease-in-out infinite; }
 .finale .repeat span { animation-delay: -0.7s; }
 .finale .last span { animation-delay: -1.4s; }
-.finale .number span { animation-duration: 2.4s; }
-.finale .period::after { animation-duration: 0.95s; }
+.finale .number span { animation-duration: 1.6s; }
 .finale .haze::before { animation-duration: 2.9s; }
-.finale .party span { animation-duration: 5s; }
 .finale .return .arrow { animation-delay: -0.25s; }
 
 @keyframes swell {
@@ -686,7 +656,6 @@
 .footer-art .star { animation: tumble 3s ease-in-out -1s infinite reverse; }
 .footer-art .star::before { animation: none; }
 .footer-art .marbles { animation: tumble 4.2s ease-in-out -2.6s infinite; }
-
 
 @media (hover: hover) and (pointer: fine) {
   .item-moon-a, .item-block-a, .item-dots-b, .item-arrow-e {
@@ -737,13 +706,31 @@
   }
 }
 
-/* Краткий отклик при удержании мыши или пальца */
 @media (prefers-reduced-motion: no-preference) {
   .mosaic > i:active { filter: brightness(1.15); }
   .coda-date:active span { scale: 1.13; }
 }
 
-/* При отключённом движении сохраняем цветную мозаику шара */
+@keyframes roll {
+  to { background-position: right center; }
+}
+
+.copyright::after { animation: roll 3.4s ease-in-out infinite alternate; }
+
+@keyframes orbit {
+  to { rotate: 1turn; }
+}
+
+.finale .satellite .mirror { animation: orbit 6s linear infinite; }
+.finale .moon .mirror { animation: orbit 4s linear infinite reverse; }
+
+@keyframes date-corner {
+  50% { border-top-right-radius: 22%; }
+}
+
+@media (width > 600px) { .finale .second { animation: date-corner 2.8s ease-in-out infinite; } }
+@media (max-width: 600px) { .finale .period { animation: date-corner 2.8s ease-in-out infinite; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;

@@ -1,10 +1,11 @@
-/* ==========================================================================
-   layout.css — цвета, типографика и внешний вид блоков плаката
-   Все размеры внутри блоков считаются от --tile (сторона одного квадрата сетки),
-   поэтому плакат одинаково выглядит на любом экране.
-   ========================================================================== */
+/* ИИ: ChatGPT адаптировал сетку и типографику. README №1, 3. */
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/Inter.ttf") format("truetype");
+  font-weight: 300 400;
+  font-display: swap;
+}
 
-/* ---------- Переменные ---------- */
 :root {
   --mint: #9fe1c2;
   --contact-mint: #a0e2c6;
@@ -17,40 +18,20 @@
   --ink: #1d1a1a;
   --gray: #81827b;
   --purple: #300058;
-
   --font-main: "Inter", "Helvetica Neue", Arial, sans-serif;
 }
 
-/* ---------- База ---------- */
 body {
   font-family: var(--font-main);
+  font-optical-sizing: none;
   font-synthesis: none;
-  font-weight: 200;
+  font-weight: 300;
   font-style: normal;
   font-kerning: normal;
   color: #000;
   background-color: var(--mint);
 }
 
-/* Одинаковая толщина штриха относительно кегля */
-.poster *, .station * {
-  -webkit-text-stroke-width: 0.009em;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  border: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* ---------- Базовая ячейка ---------- */
 .cell {
   position: relative;
   min-width: 0;
@@ -58,7 +39,6 @@ body {
   overflow: hidden;
 }
 
-/* ---------- Цветовые заливки ---------- */
 .cell--blue {
   background-color: var(--blue);
 }
@@ -81,12 +61,9 @@ body {
   background-color: var(--ink);
 }
 
-/* ---------- Дата в блоке ---------- */
-/* Даты и жёлтая строка используют то же начертание, что и подпись */
-.cell--date, .coda-date, .coda-name, .sequence.ticker {
-  font-family: var(--font-main);
-  font-stretch: normal;
-  font-variant-numeric: tabular-nums;
+.cell--date, .coda-date, .item-big-date, .number {
+  font-variant-numeric: proportional-nums;
+  letter-spacing: 0;
 }
 
 .cell--date {
@@ -94,10 +71,9 @@ body {
   place-items: center;
   font-size: calc(var(--tile) * 0.33);
   line-height: 1;
-  letter-spacing: 0.035em;
+
 }
 
-/* ---------- Серый круг на цветном фоне ---------- */
 .cell--moon::before {
   content: "";
   position: absolute;
@@ -109,7 +85,6 @@ body {
   background-color: var(--gray);
 }
 
-/* ---------- Стрелка «туда-сюда» ---------- */
 .cell--arrow {
   display: grid;
   place-items: center;
@@ -149,7 +124,6 @@ body {
   transform: translateY(-50%) rotate(-45deg);
 }
 
-/* ---------- Градиентный блок красный → синий ---------- */
 .cell--fade::before {
   content: "";
   position: absolute;
@@ -163,7 +137,6 @@ body {
   background-size: 100% 200%;
 }
 
-/* ---------- Чёрная планка на синем ---------- */
 .cell--bar::before {
   content: "";
   position: absolute;
@@ -174,7 +147,6 @@ body {
   background-color: var(--ink);
 }
 
-/* ---------- Оранжевое свечение ---------- */
 .cell--glow {
   background-color: var(--red);
 }
@@ -187,12 +159,10 @@ body {
     center / 170% 170%;
 }
 
-/* ---------- Синий блок с полукруглым выступом ---------- */
 .cell--bulge {
   background: var(--royal);
 }
 
-/* Полукруг рисуется внутри соседнего модуля без выхода за границы */
 .cell--notch {
   background: linear-gradient(var(--gray) 51%, transparent 51%),
     linear-gradient(90deg, var(--gray) 65%, transparent 65%);
@@ -212,7 +182,6 @@ body {
   background: var(--gold);
 }
 
-/* ---------- Оранжевый и чёрный сегменты ---------- */
 .cell--split::before,
 .cell--split::after {
   content: "";
@@ -235,7 +204,6 @@ body {
   background-color: var(--ink);
 }
 
-/* Восьмилучевая звёздочка в верхней половине блока */
 .item-asterisk::after {
   content: "";
   position: absolute;
@@ -267,9 +235,7 @@ body {
   background-size: 100% 200%;
 }
 
-/* ---------- Заголовок на двух цветах ---------- */
 .cell--title .word {
-  scale: 1.1 1;
   gap: 0.035em;
 }
 
@@ -277,13 +243,11 @@ body {
   display: grid;
   place-items: center;
   font-size: calc(var(--tile) * 0.28);
-  letter-spacing: 0.045em;
-
+  letter-spacing: 0.01em;
   line-height: 1;
   background-image: linear-gradient(90deg, var(--orange) 50%, transparent 50%);
 }
 
-/* ---------- Трапеция и шар ---------- */
 .cell--wedge::before {
   content: "";
   position: absolute;
@@ -303,7 +267,6 @@ body {
   background-image: linear-gradient(180deg, var(--gray), var(--ink));
 }
 
-/* ---------- Параллелограмм ---------- */
 .cell--parallelogram::before {
   content: "";
   position: absolute;
@@ -312,7 +275,6 @@ body {
   clip-path: polygon(35% 22%, 90% 10%, 90% 66%, 35% 78%);
 }
 
-/* ---------- Точки (полутон) ---------- */
 .cell--dots::before {
   content: "";
   position: absolute;
@@ -353,7 +315,6 @@ body {
   transform-origin: 50% 0;
 }
 
-/* ---------- Чёрные полосы с синими линиями ---------- */
 .cell--stripes {
   background-color: var(--ink);
 }
@@ -371,7 +332,6 @@ body {
   background-repeat: repeat-x;
 }
 
-/* ---------- Три шара с градиентом ---------- */
 .cell--balls {
   display: flex;
   justify-content: space-between;
@@ -386,8 +346,6 @@ body {
   border-radius: 50%;
   background-image: linear-gradient(180deg, var(--red) 0%, var(--ink) 100%);
 }
-
-/* ---------- Три красных сферы по диагонали ---------- */
 
 .orb {
   position: absolute;
@@ -410,8 +368,6 @@ body {
   left: 2%;
 }
 
-/* ---------- Квадрат с радиальным градиентом ---------- */
-
 .cell--halo::before {
   content: "";
   position: absolute;
@@ -420,7 +376,6 @@ body {
     center / 150% 150%;
 }
 
-/* ---------- Жёлтая полоса и стопка кругов ---------- */
 .cell--strip {
   background-image: linear-gradient(90deg, var(--gold) 35%, transparent 35%);
 }
@@ -440,7 +395,6 @@ body {
   background-color: var(--red);
 }
 
-/* ---------- Жёлтая рамка с двумя столбцами ---------- */
 .cell--pair {
   background-color: var(--gold);
 }
@@ -466,7 +420,6 @@ body {
   background-color: var(--ink);
 }
 
-/* ---------- Тёмно-синий блок с серым уголком ---------- */
 .cell--corner {
   background-color: var(--navy);
 }
@@ -482,10 +435,6 @@ body {
   transform-origin: 100% 100%;
 }
 
-/* ==========================================================================
-   Крупный текст поверх блоков
-   ========================================================================== */
-
 .word {
   display: flex;
 }
@@ -497,17 +446,12 @@ body {
   white-space: nowrap;
 }
 
-/* Тонкие крупные буквы */
 .cell--glyph {
   display: flex;
   align-items: center;
-  font-size: calc(var(--tile) * 0.86);
+  font-size: calc(var(--tile) * 0.83);
   line-height: 1;
-  letter-spacing: 0.025em;
-}
-
-.item-ve .word, .item-ka .word {
-  scale: 1.14 1;
+  letter-spacing: 0;
 }
 
 .item-ve {
@@ -516,16 +460,11 @@ body {
 
 .item-che {
   justify-content: center;
-  font-size: calc(var(--tile) * 0.76);
+  letter-spacing: -0.035em;
 }
 
-/* Дополнительный просвет у нижних концов К и А */
 .item-ka .char + .char {
   margin-inline-start: 0.085em;
-}
-
-.item-rin .word {
-  scale: 1.045 1;
 }
 
 .item-rin,
@@ -534,19 +473,17 @@ body {
 }
 
 .item-big-date {
-  padding-left: calc(var(--tile) * 0.4);
+  padding-left: calc(var(--tile) * 0.24);
   font-size: calc(var(--tile) * 0.69);
-  letter-spacing: -0.07em;
+
 }
 
-/* Слово «Вечеринка» столбиком, буквы стоят прямо */
 .cell--side {
   display: flex;
   flex-direction: column;
   padding: calc(var(--tile) * 0.03) calc(var(--tile) * 0.084) 0 0;
   font-size: calc(var(--tile) * 0.29);
-  letter-spacing: 0.045em;
-
+  letter-spacing: 0.01em;
   line-height: 1;
 }
 
@@ -556,14 +493,16 @@ body {
   place-items: center;
 }
 
-/* Слово «Вечеринка», повёрнутое снизу вверх */
 .cell--rotated {
   display: grid;
   font-size: calc(var(--tile) * 0.29);
-  letter-spacing: 0.045em;
-
+  letter-spacing: 0.01em;
   line-height: 1;
 }
+
+.item-rotated, .cell--glyph { pointer-events: none; }
+.item-rotated .char, .cell--glyph .char { pointer-events: auto; }
+.item-ka { z-index: 3; }
 
 .cell--rotated .word {
   align-items: flex-start;
@@ -572,19 +511,6 @@ body {
   transform: rotate(180deg);
 }
 
-/* ==========================================================================
-   layout.css — сетка плаката и положение каждого блока (десктоп 1440)
-
-   Сетка: 10 колонок × 25 «подстрок». Подстрока — четверть квадрата,
-   поэтому обычный блок занимает 1 колонку и 4 подстроки (квадрат).
-
-   Положение блока задают переменные:
-     --x — колонка, --y — подстрока (начало),
-     --w — ширина в колонках (по умолчанию 1),
-     --h — высота в подстроках (по умолчанию 4).
-   ========================================================================== */
-
-/* Контейнер нужен, чтобы единицы cqw считались от ширины плаката */
 .stage {
   container-type: inline-size;
   width: 100%;
@@ -595,7 +521,6 @@ body {
   --rows: 25;
   --aspect: 8 / 5;
   --tile: calc(100cqw / var(--cols));
-
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
@@ -609,14 +534,12 @@ body {
   grid-row: var(--y) / span var(--h, 4);
 }
 
-/* Текст всегда выше цветных блоков */
 .cell--glyph,
 .cell--side,
 .cell--rotated {
   z-index: 2;
 }
 
-/* ---------- Ряд 1 ---------- */
 .item-moon-a {
   --x: 1;
   --y: 1;
@@ -658,7 +581,6 @@ body {
   --y: 1;
 }
 
-/* ---------- Ряд 2 ---------- */
 .item-block-a {
   --x: 1;
   --y: 5;
@@ -698,7 +620,6 @@ body {
   --y: 5;
 }
 
-/* ---------- Ряд 3 ---------- */
 .item-wedge {
   --x: 5;
   --y: 9;
@@ -716,7 +637,6 @@ body {
   --y: 9;
 }
 
-/* ---------- Ряды 4–5 ---------- */
 .item-block-e {
   --x: 2;
   --y: 14;
@@ -747,7 +667,6 @@ body {
   --h: 5;
 }
 
-/* ---------- Ряды 6–8 ---------- */
 .item-block-f {
   --x: 1;
   --y: 18;
@@ -787,7 +706,6 @@ body {
   --y: 18;
 }
 
-/* ---------- Ряды 9–10 ---------- */
 .item-dots-d {
   --x: 1;
   --y: 22;
@@ -825,7 +743,6 @@ body {
   --y: 22;
 }
 
-/* ---------- Крупный текст ---------- */
 .item-side {
   --x: 1;
   --y: 6;
@@ -861,7 +778,6 @@ body {
   --h: 7;
 }
 
-/* ---------- Геометрия ритма. Каждый ряд читается слева направо ---------- */
 .mosaic {
   --aspect: 5 / 3;
   grid-template-rows: repeat(6, 1fr);
@@ -933,25 +849,23 @@ body {
 .quarter   { grid-area: quarter; }
 .return    { grid-area: return; }
 
-/* ---------- Типографика ---------- */
 .name, .party, .vertical, .lo, .vi, .ri, .tm, .number {
   display: grid;
   place-items: center;
   line-height: 1;
   white-space: nowrap;
-  font-size: calc(var(--tile) * 0.9);
+  font-size: calc(var(--tile) * 0.82);
 }
 
 .name {
-  padding-left: 37%;
-  font-size: calc(var(--tile) * 0.265);
+  padding-left: calc(var(--tile) * 0.9);
+  font-size: calc(var(--tile) * 0.28);
   letter-spacing: 0.04em;
-  background: linear-gradient(90deg, var(--orange) 37%, transparent 37%);
+  background: linear-gradient(90deg, var(--orange) var(--tile), transparent var(--tile));
 }
 
 .coda-name span {
   display: block;
-  scale: 1.04 1;
 }
 
 .party, .vertical {
@@ -976,17 +890,23 @@ body {
 }
 
 .vi {
+  padding-left: 30%;
   background: linear-gradient(90deg, var(--mint) 30%, transparent 30%),
     radial-gradient(circle, var(--orange), var(--red) 60%) center / 160% 180%;
 }
 
 .ri {
-  background: linear-gradient(var(--gold) 50%, transparent 50%) center / 100% 160%;
+  background: linear-gradient(var(--gold) 50%, transparent 50%) center / 100% 200%;
+}
+
+@media (width > 600px) {
+  .ri { justify-items: end; }
+  .tm { justify-items: start; }
 }
 
 .number {
-  font-size: calc(var(--tile) * 2.36);
-  font-weight: 100;
+  font-size: calc(var(--tile) * 2.22);
+  font-weight: 300;
   line-height: 0.9;
 }
 
@@ -1023,7 +943,6 @@ body {
   background: var(--ink);
 }
 
-/* ---------- Зеркальные шары ---------- */
 .globe, .satellite, .moon, .star, .vinyl, .rings {
   display: grid;
   place-items: center;
@@ -1071,7 +990,6 @@ body {
 .mirror > i:nth-child(13n + 4) { --facet: var(--mint); }
 .mirror > i:nth-child(11n + 6) { --facet: var(--ink); }
 
-/* ---------- Пластинка, звезда, окружности ---------- */
 .vinyl::before, .star::before, .rings::before {
   content: "";
   width: 94%;
@@ -1125,7 +1043,6 @@ body {
   background: var(--navy);
 }
 
-/* 16 пар полос на двойной ширине. Запас по краям скрывает наклон. */
 .flow::before {
   content: "";
   position: absolute;
@@ -1138,7 +1055,6 @@ body {
 .up .arrow { rotate: 90deg; }
 .return .arrow { rotate: -35deg; }
 
-/* ---------- Ритм и танец ---------- */
 .meters, .sequence {
   display: flex;
   align-items: center;
@@ -1166,7 +1082,6 @@ body {
   background: var(--orange);
 }
 
-/* Две равные копии текста движутся одна за другой */
 .ticker {
   display: flex;
   align-items: center;
@@ -1187,7 +1102,6 @@ body {
   white-space: nowrap;
 }
 
-/* Горизонтальная лента из 12 кадров. Ячейка показывает один цвет. */
 .globe .mirror {
   border: 1px solid var(--navy);
 }
@@ -1203,7 +1117,6 @@ body {
   background-size: 1200% 100%;
 }
 
-/* Голова и силуэт танцора */
 .dance::before, .dance::after {
   content: "";
   position: absolute;
@@ -1245,7 +1158,6 @@ body {
   background: linear-gradient(90deg, transparent 66.667%, var(--blue) 66.667%);
 }
 
-/* Сигнал состоит из двух рядов полуокружностей с одинаковым радиусом */
 .waves {
   display: grid;
   grid-template-rows: 1fr 1fr;
@@ -1266,7 +1178,6 @@ body {
   background-position-x: 0.75em;
 }
 
-/* На финальном экране у каждого кольца и ряда точек свой ритм */
 .finale .rings::before, .finale .cell--dots::before {
   content: none;
 }
@@ -1303,7 +1214,6 @@ body {
     var(--ink) 0 75%, transparent 0) 0 0 / 50% 50% var(--mint);
 }
 
-/* Диско-электростанция. Та же сетка из десяти колонок, что у плаката */
 .station {
   --tile: 10vw;
   display: grid;
@@ -1332,13 +1242,13 @@ body {
   display: grid;
   place-items: center;
   line-height: 1;
-  letter-spacing: 0.035em;
+  letter-spacing: 0;
 }
 
 .coda-name {
   grid-area: logo;
   background: #000;
-  font-size: calc(var(--tile) * 0.8);
+  font-size: calc(var(--tile) * 0.85);
 }
 
 .coda-date {
@@ -1360,7 +1270,7 @@ body {
 }
 
 .station h2, .contact a, .sponsor-name {
-  font-size: 1.43em;
+  font-size: 1.33em;
   line-height: 1.14;
 }
 
@@ -1398,10 +1308,20 @@ body {
 
 .copyright {
   grid-area: legal;
+  display: flex;
+  align-items: center;
+  gap: 1em;
   padding: 1em;
-  text-align: center;
+  text-align: left;
   font-size: 1.42em;
   font-weight: 400;
+}
+
+.copyright::after {
+  content: "";
+  flex: 1;
+  height: 0.8em;
+  background: radial-gradient(circle closest-side, currentColor 96%, transparent) left center / 0.8em 0.8em no-repeat;
 }
 
 .footer-art {
@@ -1432,8 +1352,8 @@ body {
     radial-gradient(circle at 50% 28%, var(--navy) 0 19%, transparent 20%);
 }
 
-.cell--date, .cell--side, .cell--title, .cell--rotated,
-.name, .sequence.ticker, .vertical, .coda-date {
+.cell--side, .cell--title, .cell--rotated,
+.name, .sequence.ticker, .vertical {
   font-weight: 400;
 }
 
