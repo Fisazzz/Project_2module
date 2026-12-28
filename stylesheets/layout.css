@@ -2,7 +2,7 @@
 @font-face {
   font-family: Inter;
   src: url("../fonts/Inter.ttf") format("truetype");
-  font-weight: 100 400;
+  font-weight: 400;
   font-display: swap;
 }
 
@@ -25,7 +25,7 @@ body {
   font-family: var(--font-main);
   font-optical-sizing: none;
   font-synthesis: none;
-  font-weight: 300;
+  font-weight: 400;
   font-style: normal;
   font-kerning: normal;
   color: #000;
@@ -141,8 +141,8 @@ body {
   content: "";
   position: absolute;
   top: 22%;
-  left: 45%;
-  width: 8.3%;
+  left: 48%;
+  width: 4%;
   height: 56%;
   background-color: var(--ink);
 }
@@ -212,10 +212,10 @@ body {
   width: 78%;
   aspect-ratio: 1;
   background:
-    linear-gradient(currentColor 0 0) center / 100% 7% no-repeat,
-    linear-gradient(currentColor 0 0) center / 7% 100% no-repeat,
-    linear-gradient(45deg, transparent 47.5%, currentColor 47.5% 52.5%, transparent 52.5%),
-    linear-gradient(-45deg, transparent 47.5%, currentColor 47.5% 52.5%, transparent 52.5%);
+    linear-gradient(currentColor 0 0) center / 100% 3.5% no-repeat,
+    linear-gradient(currentColor 0 0) center / 3.5% 100% no-repeat,
+    linear-gradient(45deg, transparent 48.75%, currentColor 48.75% 51.25%, transparent 51.25%),
+    linear-gradient(-45deg, transparent 48.75%, currentColor 48.75% 51.25%, transparent 51.25%);
   border-radius: 50%;
 }
 
@@ -460,7 +460,7 @@ body {
 
 .item-che {
   justify-content: center;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.065em;
 }
 
 .item-ka .char + .char {
@@ -851,10 +851,6 @@ body {
 
 .mobile-ending { display: none; }
 
-.cell--glyph, .lo, .vi, .ri, .tm, .coda-name, .coda-date {
-  font-weight: 100;
-}
-
 .name, .party, .vertical, .lo, .vi, .ri, .tm, .number {
   display: grid;
   place-items: center;
@@ -912,7 +908,6 @@ body {
 
 .number {
   font-size: calc(var(--tile) * 2.22);
-  font-weight: 100;
   line-height: 0.9;
 }
 
@@ -1272,7 +1267,6 @@ body {
   text-align: center;
   gap: 0.4em;
   padding: 0.6em 0.25em;
-  font-weight: 400;
 }
 
 .station h2, .contact a, .sponsor-name {
@@ -1320,7 +1314,6 @@ body {
   padding: 1em;
   text-align: left;
   font-size: 1.42em;
-  font-weight: 400;
 }
 
 .copyright::after {
@@ -1356,11 +1349,6 @@ body {
     radial-gradient(circle at 30% 65%, var(--red) 0 25%, transparent 26%),
     radial-gradient(circle at 69% 65%, var(--orange) 0 23%, transparent 24%),
     radial-gradient(circle at 50% 28%, var(--navy) 0 19%, transparent 20%);
-}
-
-.cell--side, .cell--title, .cell--rotated,
-.sequence.ticker, .vertical {
-  font-weight: 400;
 }
 
 .finale .vinyl { background: var(--navy); }
