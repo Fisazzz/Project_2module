@@ -1280,13 +1280,13 @@ body {
 
 .contact {
   grid-area: contact;
-  color: #000;
+  color: var(--navy);
   background: var(--contact-mint);
 }
 
 .sponsor {
   grid-area: sponsor;
-  color: #000;
+  color: var(--purple);
   background: var(--orange);
 }
 
